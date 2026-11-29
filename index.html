@@ -42,25 +42,6 @@ body{background:var(--bg-0);color:var(--ink);font-family:var(--font-body);font-s
 #app{position:relative;z-index:1;min-height:100vh}
 #modal{position:relative;z-index:60}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:80;pointer-events:none}
-/* Bonus game: Impossible Capitals opens over the whole page in a frame */
-#gameLayer{position:fixed;inset:0;z-index:70;background:#14213d;display:grid;place-items:center}
-#gameLayer[hidden]{display:none}
-#gameLayer iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:transparent}
-.gl-load{display:flex;flex-direction:column;align-items:center;gap:12px;color:#e9c46a;font-weight:600}
-body.game-open{overflow:hidden}
-.game-card{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:18px;border:1px solid rgba(233,196,106,.5);background:linear-gradient(135deg,#14213d,#22386e);color:#fff;text-align:start;box-shadow:0 10px 26px rgba(0,0,0,.35);transition:transform .15s ease}
-.game-card:hover{transform:translateY(-2px)}.game-card:active{transform:scale(.98)}
-.gc-art{flex:none;width:50px;height:50px}.gc-art svg{width:100%;height:100%;display:block}
-.gc-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.gc-kick{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#e9c46a}
-.gc-title{font-family:var(--font-display);font-size:19px;font-weight:600;line-height:1.15}
-.gc-sub{font-size:13px;color:#cfd6f5}
-.gc-go{flex:none;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:12px;background:#e9c46a;color:#14213d;font-weight:700;font-size:15px}
-.gc-go .i{width:16px;height:16px}
-@media (max-width:959px){.cta-float.has-game{display:flex;gap:10px;align-items:stretch}.cta-float.has-game>.btn,.cta-float.has-game>.cta-done{width:auto;flex:1 1 0;min-width:0}}
-.cta-game{flex:none;width:64px;border-radius:18px;border:1px solid rgba(233,196,106,.6);background:linear-gradient(135deg,#14213d,#22386e);color:#e9c46a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;box-shadow:0 18px 40px rgba(0,0,0,.5)}
-.cta-game .i{width:26px;height:26px}
-.cta-game:active{transform:scale(.96)}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
 button:disabled{cursor:default}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -236,7 +217,6 @@ p{margin:0}
 .tb-who{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:600;font-size:19px;padding:2px 8px 2px 2px;border-radius:999px}
 .tb-who:hover{background:rgba(255,255,255,.06)}
 .topbar .chip{font-family:var(--font-display);font-size:16px;padding:6px 12px}
-@media (max-width:420px){.topbar{gap:6px;padding-left:10px;padding-right:10px}.topbar .icon-btn{width:40px;height:40px}.topbar .chip{padding:5px 9px;gap:5px;font-size:15px}.topbar .tb-who{padding:2px}}
 .topbar .chip .i{width:17px;height:17px}
 .pv-banner{position:sticky;top:65px;z-index:29;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px 14px;background:rgba(255,201,60,.14);border-bottom:1px solid rgba(255,201,60,.35);color:#FFE6A6;font-size:14px;font-weight:600;text-align:center}
 .pv-banner .i{width:16px;height:16px}
@@ -295,6 +275,16 @@ p{margin:0}
 .lockb{background:#26305F;color:var(--ink-2)}
 .doneb{background:var(--gold);color:#2B1700}
 .st.locked .planet{filter:grayscale(.85) brightness(.55)}
+.planet.mplanet{background:radial-gradient(circle at 34% 28%,#FFF6C9,#FFC93C 52%,#B97800)!important}
+.planet .mtro{font-size:36px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.st.month .sl-date{color:var(--gold)}
+.read-row{display:flex;justify-content:center;margin-top:8px}
+.fb.read{background:rgba(255,201,60,.12);border:1px solid rgba(255,201,60,.5)}
+.fb.read .fb-exp{font-size:1.15rem;font-weight:700;color:#FFF3C4;margin:0}
+.ms-hero{text-align:center;margin:6px 0 14px}.ms-hero .ms-pts{font-size:2.6rem;font-weight:800;color:var(--gold)}
+.ms-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
+.ms-tbl{width:100%;border-collapse:collapse;margin:6px 0 16px;font-size:.95rem}.ms-tbl th,.ms-tbl td{padding:8px 6px;text-align:center;border-bottom:1px solid rgba(255,255,255,.08)}.ms-tbl th{color:var(--ink-2);font-weight:600;font-size:.8rem}.ms-tbl td:first-child,.ms-tbl th:first-child{text-align:left}
+.ms-kid{display:flex;align-items:center;gap:10px;margin:14px 0 4px}
 .st.locked .planet:hover{filter:grayscale(.6) brightness(.7)}
 .st.is-today .planet::before{inset:-9px;border:3px solid var(--kid);animation:ping 1.9s ease-out infinite}
 .st.is-today .planet::after{inset:-17px;border:2px dashed var(--kid);opacity:.6;animation:spin 14s linear infinite}
@@ -602,7 +592,6 @@ pre.code{white-space:pre-wrap;word-break:break-word;margin:12px 0 0;padding:14px
 <canvas id="sky" aria-hidden="true"></canvas>
 <div id="app"></div>
 <div id="modal"></div>
-<div id="gameLayer" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <noscript><p style="padding:24px;color:#fff">The Daily Challenge needs JavaScript to run.</p></noscript>
@@ -614,7 +603,7 @@ pre.code{white-space:pre-wrap;word-break:break-word;margin:12px 0 0;padding:14px
 /* =====================================================================
    Constants
    ===================================================================== */
-var DEFAULT_RULES = {maxPoints:10, lateDays:2, lateMult:0.5, veryLateMult:0.25, gamePoints:5};
+var DEFAULT_RULES = {maxPoints:10, lateDays:2, lateMult:0.5, veryLateMult:0.25};
 var SUBJECTS = {
   math:{label:'Math', color:'#FF8A3D'},
   science:{label:'Science', color:'#2FD486'},
@@ -696,7 +685,7 @@ var L10N = {
     head:['Perfect mission!','Stellar work!','Great flying!','Mission complete!','You made it back!'],
     sub:function(r, n, good){ return 'You got ' + r + ' out of ' + n + ' right.' + (good ? '' : ' Every mission makes you stronger!'); },
     correctLbl:'correct', onTime:'on time!', late:function(d){ return '(' + d + ' day' + (d > 1 ? 's' : '') + ' late)'; },
-    noPoints:function(prev){ return (prev ? 'Preview' : 'Practice') + ' round — no points saved.'; }, newRank:function(r){ return 'New rank: ' + r + '!'; }, total:'Total points:',
+    noPoints:function(prev){ return (prev ? 'Preview' : 'Practice') + ' round — no points saved.'; }, newRank:function(r){ return 'New rank: ' + r + '!'; }, total:'Total points:', mtotal:'Points this month:',
     fun:'Fun fact', mine:'See my answers', toMap:'Back to the map', toAdmin:'Back to Mission Control',
     pctCorrect:function(p){ return p + '% correct'; }, onTimeChip:'On time', lateChip:function(d, m){ return d + ' day' + (d > 1 ? 's' : '') + ' late · ' + multLabel(m); },
     again:'Practice again (no points)', yourAnswers:'Your answers', you:'Your answer:', right:'Correct:', none:'Not answered'},
@@ -715,7 +704,7 @@ var L10N = {
     head:['משימה מושלמת!','עבודה מצוינת!','טיסה מעולה!','המשימה הושלמה!','חזרת בשלום!'],
     sub:function(r, n, good){ return 'ענית נכון על ' + r + ' מתוך ' + n + '.' + (good ? '' : ' כל משימה מחזקת!'); },
     correctLbl:'נכון', onTime:'בזמן!', late:function(d){ return '(באיחור של ' + heDays(d) + ')'; },
-    noPoints:function(prev){ return (prev ? 'תצוגה מקדימה' : 'סבב תרגול') + ' — הנקודות לא נשמרות.'; }, newRank:function(r){ return 'דרגה חדשה: ' + r + '!'; }, total:'סך הכול נקודות:',
+    noPoints:function(prev){ return (prev ? 'תצוגה מקדימה' : 'סבב תרגול') + ' — הנקודות לא נשמרות.'; }, newRank:function(r){ return 'דרגה חדשה: ' + r + '!'; }, total:'סך הכול נקודות:', mtotal:'הנקודות החודש:',
     fun:'הידעת?', mine:'התשובות שלי', toMap:'חזרה למפה', toAdmin:'חזרה ללוח ההורים',
     pctCorrect:function(p){ return p + '% נכון'; }, onTimeChip:'בזמן', lateChip:function(d, m){ return 'באיחור של ' + heDays(d) + ' · ' + multLabel(m); },
     again:'תרגול נוסף (בלי נקודות)', yourAnswers:'התשובות שלך', you:'התשובה שלך:', right:'התשובה הנכונה:', none:'לא נענתה'},
@@ -734,7 +723,7 @@ var L10N = {
     head:['مهمة مثالية!','عمل نجومي!','طيران رائع!','اكتملت المهمة!','عدت بسلام!'],
     sub:function(r, n, good){ return 'أجبت إجابة صحيحة عن ' + r + ' من ' + n + '.' + (good ? '' : ' كل مهمة تجعلك أقوى!'); },
     correctLbl:'صحيح', onTime:'في الوقت!', late:function(d){ return '(متأخر ' + arDays(d) + ')'; },
-    noPoints:function(prev){ return (prev ? 'معاينة' : 'جولة تدريب') + ' — لا تُحفَظ النقاط.'; }, newRank:function(r){ return 'رتبة جديدة: ' + r + '!'; }, total:'مجموع النقاط:',
+    noPoints:function(prev){ return (prev ? 'معاينة' : 'جولة تدريب') + ' — لا تُحفَظ النقاط.'; }, newRank:function(r){ return 'رتبة جديدة: ' + r + '!'; }, total:'مجموع النقاط:', mtotal:'نقاط هذا الشهر:',
     fun:'هل تعلم؟', mine:'إجاباتي', toMap:'العودة إلى الخريطة', toAdmin:'العودة إلى لوحة الأهل',
     pctCorrect:function(p){ return p + '% صحيح'; }, onTimeChip:'في الوقت', lateChip:function(d, m){ return 'متأخر ' + arDays(d) + ' · ' + multLabel(m); },
     again:'تدرّب مرة أخرى (بدون نقاط)', yourAnswers:'إجاباتك', you:'إجابتك:', right:'الإجابة الصحيحة:', none:'لم تُجِب'}
@@ -794,7 +783,6 @@ function countdownText(){ var s = secsToMidnight(); var h = Math.floor(s/3600), 
    Icons
    ===================================================================== */
 var ICONS = {
-  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9M12 3C9.4 5.6 8.1 8.6 8.1 12s1.3 6.4 3.9 9"/>',
   math:'<path d="M7 4v6M4 7h6M14 7h6M5 15l4 4M9 15l-4 4M14 17h6"/><circle cx="17" cy="14" r=".8" fill="currentColor"/><circle cx="17" cy="20" r=".8" fill="currentColor"/>',
   science:'<path d="M9 3h6M10 3v6.2L4.6 18.4A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.7-3.1L14 9.2V3"/><path d="M7.2 15h9.6"/>',
   english:'<path d="M3 5.5C5.6 4 9 4 12 6c3-2 6.4-2 9-.5V19c-2.6-1.5-6-1.5-9 .5-3-2-6.4-2-9-.5z"/><path d="M12 6v13.5"/>',
@@ -843,7 +831,7 @@ function subjIcon(s){ return ICONS[s] ? s : 'trivia'; }
    ===================================================================== */
 var S = {
   dbState:'connecting', db:null, dbError:null, slow:false,
-  config:null, profiles:{}, challenges:new Map(), results:new Map(), bonus:new Map(), games:new Map(),
+  config:null, profiles:{}, challenges:new Map(), results:new Map(),
   loaded:{config:false, profiles:false, challenges:false, results:false},
   view:'home', kid:null, preview:false, adminOk:false,
   pin:null, modal:null, sel:null, play:null, justDone:null,
@@ -859,7 +847,6 @@ function rules(){
   r.maxPoints = Math.max(1, Number(r.maxPoints) || 10);
   r.lateDays = Math.max(0, Math.round(Number(r.lateDays))); if (!isFinite(r.lateDays)) r.lateDays = 2;
   ['lateMult','veryLateMult'].forEach(function(k){ var v = Number(r[k]); r[k] = isFinite(v) ? Math.min(1, Math.max(0, v)) : DEFAULT_RULES[k]; });
-  var gp = Number(r.gamePoints); r.gamePoints = gp >= 0 && gp <= 20 ? round1(gp) : DEFAULT_RULES.gamePoints;
   return r;
 }
 function multFor(daysLate){ var R = rules(); if (daysLate <= 0) return 1; if (daysLate <= R.lateDays) return R.lateMult; return R.veryLateMult; }
@@ -894,6 +881,7 @@ function normQuestion(q){
   if (t === 'tf'){ base.answer = q.answer === true || String(q.answer).toLowerCase() === 'true'; return base; }
   if (t === 'input'){ var ans = (Array.isArray(q.answer) ? q.answer : [q.answer]).filter(function(v){ return v != null && String(v).trim() !== ''; }).map(String); if (!ans.length) return null; base.answer = ans; return base; }
   if (t === 'order'){ var items = (Array.isArray(q.items) ? q.items : []).map(String).filter(Boolean); if (items.length < 2) return null; base.items = items; return base; }
+  if (t === 'read'){ base.btn = q.btn ? String(q.btn) : ''; base.next = q.next ? String(q.next) : ''; return base; }
   if (t === 'match'){ var pairs = (Array.isArray(q.pairs) ? q.pairs : []).filter(function(p){ return Array.isArray(p) && p.length >= 2 && String(p[0]) && String(p[1]); }).map(function(p){ return [String(p[0]), String(p[1])]; }); if (pairs.length < 2) return null; base.pairs = pairs; return base; }
   return null;
 }
@@ -904,11 +892,12 @@ function normChallenge(d, id){
   if (!qs.length) return null;
   return {id:id, date:date, kid:String(d.kid || ''), title:String(d.title || 'Daily Challenge'), subject:SUBJECTS[d.subject] ? d.subject : 'trivia',
     minutes:Math.max(1, Math.min(90, Number(d.minutes) || 15)), emoji:typeof d.emoji === 'string' ? d.emoji.slice(0,24) : '',
-    intro:String(d.intro || ''), passage:String(d.passage || ''), funFact:String(d.funFact || ''), questions:qs, raw:d,
+    intro:String(d.intro || ''), passage:String(d.passage || ''), funFact:String(d.funFact || ''), questions:qs, raw:d, gift:d.gift === true,
     lang:LANGS.indexOf(d.lang) >= 0 ? d.lang : (detectLang(String(d.title || '') + ' ' + String(d.intro || '')) || kidLang(d.kid) || 'en')};
 }
 function isNumericQ(q){ return q.type === 'input' && q.answer.every(function(a){ return numVal(a) !== null; }); }
 function scoreAnswer(q, g){
+  if (q.type === 'read') return 1;
   if (q.type === 'mc' || q.type === 'tf') return g === q.answer ? 1 : 0;
   if (q.type === 'input') return checkInput(g, q.answer) ? 1 : 0;
   if (q.type === 'order'){ var c = 0; q.items.forEach(function(it, i){ if (g[i] === it) c++; }); return c / q.items.length; }
@@ -921,13 +910,14 @@ function isDone(kid, date){ var r = resultFor(kid, date); return !!(r && r.statu
 function stationState(kid, c){
   var today = todayStr(), r = resultFor(kid, c.date), diff = dayDiff(c.date, today);
   if (r && r.status === 'done') return {state:'done', r:r, diff:diff};
-  var daysLate = Math.max(0, diff), mult = multFor(daysLate);
+  var daysLate = Math.max(0, diff), mult = c.gift ? 1 : multFor(daysLate);
   if (r && r.status === 'in_progress') return {state:'progress', r:r, diff:diff, mult:typeof r.multiplier === 'number' ? r.multiplier : mult, daysLate:typeof r.daysLate === 'number' ? r.daysLate : daysLate};
   if (diff < 0) return {state:S.preview ? 'open-preview' : 'locked', diff:diff, mult:1, daysLate:0};
   if (diff === 0) return {state:'today', diff:0, mult:1, daysLate:0};
+  if (c.gift) return {state:'late', diff:diff, mult:1, daysLate:0};
   return {state:daysLate > rules().lateDays ? 'verylate' : 'late', diff:diff, mult:mult, daysLate:daysLate};
 }
-function kidTotal(kid, exceptDate){ var t = 0; S.results.forEach(function(r){ if (r.kid === kid && r.status === 'done' && r.date !== exceptDate) t += Number(r.points) || 0; }); return round1(t + bonusPts(kid)); }
+function kidTotal(kid, exceptDate){ var t = 0; S.results.forEach(function(r){ if (r.kid === kid && r.status === 'done' && r.date !== exceptDate) t += Number(r.points) || 0; }); return round1(t); }
 function rankFor(total){
   var cur = RANKS[0], next = null;
   for (var i = 0; i < RANKS.length; i++){ if (total >= RANKS[i][0]) { cur = RANKS[i]; next = RANKS[i+1] || null; } }
@@ -945,9 +935,18 @@ function kidStats(kid){
   var dow = new Date(parseD(today)).getUTCDay(), wStart = addDays(today, -dow), wEnd = addDays(wStart, 6), wPts = 0;
   var wk = list.filter(function(c){ return c.date >= wStart && c.date <= wEnd; });
   wk.forEach(function(c){ var r = resultFor(kid, c.date); if (r && r.status === 'done') wPts += Number(r.points) || 0; });
-  wPts += bonusPts(kid, wStart, wEnd);
-  return {total:total, done:done, count:past.length, streak:streak, week:round1(wPts), weekMax:wk.length * rules().maxPoints, rank:rankFor(total)};
+  var ms = monthStats(kid, today.slice(0, 7));
+  return {total:total, done:done, count:past.length, streak:streak, week:round1(wPts), weekMax:wk.length * rules().maxPoints, month:ms.pts, monthMax:ms.max, monthDone:ms.done, monthCount:ms.open, rank:ms.rank};
 }
+function monthEnd(ym){ var y = +ym.slice(0, 4), m = +ym.slice(5, 7); return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10); }
+function ymLabel(ym, o){ return fmtDate(ym + '-01', o || {month:'long', year:'numeric'}); }
+function monthStats(kid, ym, exceptDate){
+  var list = kidChallenges(kid).filter(function(c){ return c.date.slice(0, 7) === ym; }), pts = 0, done = 0, pctSum = 0, perfect = 0, onTime = 0, best = null, today = todayStr(), open = 0;
+  list.forEach(function(c){ if (c.date <= today) open++; var r = resultFor(kid, c.date); if (!r || r.status !== 'done' || c.date === exceptDate) return; var p = Number(r.points) || 0, pc = isFinite(Number(r.percent)) ? Number(r.percent) : (r.total ? Math.round(r.earned / r.total * 100) : 0);
+    done++; pts += p; pctSum += pc; if (pc >= 100) perfect++; if (!(Number(r.daysLate) > 0)) onTime++; if (!best || p > best.pts) best = {title:c.title, pts:p}; });
+  return {ym:ym, count:list.length, open:open, done:done, pts:round1(pts), max:list.length * rules().maxPoints, avg:done ? Math.round(pctSum / done) : 0, perfect:perfect, onTime:onTime, best:best, rank:rankFor(round1(pts)), closed:today > monthEnd(ym)};
+}
+function kidMonths(kid){ var seen = {}; kidChallenges(kid).forEach(function(c){ seen[c.date.slice(0, 7)] = 1; }); var cur = todayStr().slice(0, 7); return Object.keys(seen).filter(function(m){ return m <= cur; }).sort().reverse(); }
 function starsFor(pct){ return pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0; }
 
 /* ---------- safe SVG for question drawings ---------- */
@@ -1021,99 +1020,7 @@ function subscribe(){
   db.collection('challenges').onSnapshot(function(qs){ var m = bundleChallenges(); qs.docs.forEach(function(d){ var x = d.data(); if (x && x.deleted === true){ m.delete(d.id); return; } var c = normChallenge(x, d.id); if (c) m.set(d.id, c); }); S.challenges = m; S.loaded.challenges = true; onData(); }, fail);
   db.collection('logins').onSnapshot(function(qs){ var m = new Map(); qs.docs.forEach(function(d){ m.set(d.id, d.data()); }); S.logins = m; if (S.view === 'admin' && !S.admin.edit) render(true); }, function(){});
   db.collection('results').onSnapshot(function(qs){ var m = new Map(); qs.docs.forEach(function(d){ m.set(d.id, d.data()); }); S.results = m; S.loaded.results = true; onData(); }, fail);
-  db.collection('bonus').onSnapshot(function(qs){ var m = new Map(); qs.docs.forEach(function(d){ m.set(d.id, d.data()); }); S.bonus = m; S.loaded.bonus = true; onData(); }, function(){});
-  db.collection('games').onSnapshot(function(qs){ var m = new Map(); qs.docs.forEach(function(d){ m.set(d.id, d.data()); }); S.games = m; S.loaded.games = true; }, function(){});
 }
-
-/* =====================================================================
-   Bonus game: Impossible Capitals
-   capitals.html opens over the page in a frame. The page hands the game this child's saved progress,
-   stores it again whenever the game saves, and turns every finished level into bonus points:
-   bonus/<kid>_capitals_<NN> = {kid, game, level, best, score, days:{date: points added that day}}.
-   ===================================================================== */
-var GAME = {id:'capitals', file:'capitals.html', name:'Impossible Capitals', levels:25};
-function gameDocs(kid){ var a = []; S.bonus.forEach(function(d){ if (d && d.kid === kid && d.game === GAME.id) a.push(d); }); return a; }
-function bonusPts(kid, a, b){ var t = 0; gameDocs(kid).forEach(function(d){ var days = d.days || {}; Object.keys(days).forEach(function(day){ if ((!a || day >= a) && (!b || day <= b)) t += Number(days[day]) || 0; }); }); return round1(t); }
-function monthRange(){ var d = new Date(parseD(todayStr())), y = d.getUTCFullYear(), m = d.getUTCMonth(); return {a:new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 10), b:new Date(Date.UTC(y, m + 1, 0)).toISOString().slice(0, 10)}; }
-function bonusMonth(kid){ var m = monthRange(); return bonusPts(kid, m.a, m.b); }
-function gameState(kid){ var g = S.games.get(GAME.id + '_' + kid); return g && g.state && typeof g.state === 'object' ? g.state : null; }
-function gameArt(){
-  return '<span class="gc-art" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="29" fill="#0f1a33"/><circle cx="44" cy="15" r="6" fill="#e9c46a" opacity=".9"/>' +
-    '<path d="M14 36l12-7 12 7-12 7z" fill="#f2e3c6"/><path d="M14 36v8l12 7v-8z" fill="#c9a77c"/><path d="M38 36v8l-12 7v-8z" fill="#a88763"/>' +
-    '<path d="M26 22l8-4.6 8 4.6-8 4.6z" fill="#f6ead2"/><path d="M26 22v14l8 4.6V26.6z" fill="#d8b98f"/><path d="M42 22v14l-8 4.6V26.6z" fill="#b8956c"/>' +
-    '<path d="M30 10v8" stroke="#14213d" stroke-width="1.6"/><path d="M30 10l6 2-6 2z" fill="#e76f51"/><circle cx="20" cy="37.5" r="2.2" fill="#e76f51"/><path d="M20 35v-2.5" stroke="#14213d" stroke-width="1.4"/></svg></span>';
-}
-function vGameCard(kid){
-  var n = gameDocs(kid).length, R = rules(), mo = bonusMonth(kid);
-  var sub = S.preview ? n + '/' + GAME.levels + ' levels · try it, nothing is saved' : n ? n + '/' + GAME.levels + ' levels' + (R.gamePoints > 0 ? ' · +' + fmtPts(mo) + ' this month' : '') : (R.gamePoints > 0 ? 'Up to ' + fmtPts(R.gamePoints) + ' bonus points a level' : '25 puzzle levels around the world');
-  return '<button class="game-card" data-act="game" aria-label="Play ' + esc(GAME.name) + ', the bonus game">' + gameArt() +
-    '<span class="gc-main"><span class="gc-kick">Bonus game</span><span class="gc-title">' + esc(GAME.name) + '</span><span class="gc-sub num">' + esc(sub) + '</span></span>' +
-    '<span class="gc-go">' + ic('play') + ' Play</span></button>';
-}
-function gameAward(kid, m){
-  var lvl = Math.round(Number(m.level)), score = Math.max(0, Math.min(100, Math.round(Number(m.score) || 0)));
-  if (!(lvl >= 0 && lvl < GAME.levels)) return null;
-  var R = rules(), pts = round1(R.gamePoints * score / 100), id = kid + '_' + GAME.id + '_' + String(lvl + 1).padStart(2, '0');
-  var cur = S.bonus.get(id), best = cur ? Number(cur.best) || 0 : 0, added = round1(Math.max(0, pts - best)), today = todayStr();
-  sessAct('game', {date:today, title:'level ' + (lvl + 1) + (m.city ? ' · ' + String(m.city).slice(0, 30) : '')}, {pts:added, score:score});
-  if (cur && added <= 0 && score <= (Number(cur.score) || 0)) return {added:0, best:best};
-  var days = Object.assign({}, cur && cur.days);
-  if (added > 0) days[today] = round1((Number(days[today]) || 0) + added);
-  var doc = {kid:kid, game:GAME.id, level:lvl + 1, best:round1(Math.max(best, pts)), score:Math.max(score, cur ? Number(cur.score) || 0 : 0), days:days,
-    first:(cur && cur.first) || today, updated:new Date().toISOString()};
-  S.bonus.set(id, doc);
-  dbSetRetry('bonus/' + id, doc).catch(function(e){ toast(errMsg(e), 'bad'); });
-  return {added:added, best:doc.best};
-}
-// what a finished level would give, without saving anything (the parent's preview)
-function gameAwardPreview(kid, m){
-  var lvl = Math.round(Number(m.level)), score = Math.max(0, Math.min(100, Math.round(Number(m.score) || 0)));
-  if (!(lvl >= 0 && lvl < GAME.levels)) return null;
-  var pts = round1(rules().gamePoints * score / 100), cur = S.bonus.get(kid + '_' + GAME.id + '_' + String(lvl + 1).padStart(2, '0')), best = cur ? Number(cur.best) || 0 : 0;
-  return {added:round1(Math.max(0, pts - best)), best:best};
-}
-var gameUI = null;
-function openGame(){
-  if (!S.kid || gameUI || !S.db) return;
-  // the saved progress and bonus points must be in before the game starts, or a fresh start could overwrite them
-  if (!S.loaded.bonus || !S.loaded.games){ toast(ic('clock') + ' One moment, loading the game…'); return; }
-  var layer = $('#gameLayer'), f = document.createElement('iframe');
-  layer.innerHTML = '<div class="gl-load"><div class="spinner"></div>Loading ' + esc(GAME.name) + '…</div>';
-  f.src = GAME.file + '?embed=tdc'; f.title = GAME.name; f.setAttribute('allow', 'autoplay; fullscreen');
-  layer.appendChild(f); layer.hidden = false; document.body.classList.add('game-open');
-  gameUI = {kid:S.kid, frame:f, saveT:0, pending:null, earned:0, preview:!!S.preview};
-  try { history.pushState({tdcGame:1}, ''); gameUI.hist = true; } catch(e){}
-}
-function flushGameSave(){
-  var g = gameUI; if (!g || !g.pending) return;
-  clearTimeout(g.saveT);
-  var doc = {kid:g.kid, game:GAME.id, state:g.pending, updated:new Date().toISOString()}; g.pending = null;
-  S.games.set(GAME.id + '_' + g.kid, doc);
-  dbSetRetry('games/' + GAME.id + '_' + g.kid, doc).catch(function(){});
-}
-function closeGame(fromHistory){
-  var g = gameUI; if (!g) return;
-  flushGameSave(); gameUI = null;
-  var layer = $('#gameLayer'); layer.hidden = true; layer.innerHTML = ''; document.body.classList.remove('game-open');
-  if (g.hist && !fromHistory){ try { history.back(); } catch(e){} }
-  render(true);
-  if (g.earned > 0){ toast(star() + ' +' + fmtPts(g.earned) + ' bonus points from ' + esc(GAME.name) + '!', 'ok'); Sound.win(); FX.burst(window.innerWidth / 2, window.innerHeight * .35, 60); }
-}
-window.addEventListener('popstate', function(){ if (gameUI) closeGame(true); });
-window.addEventListener('pagehide', function(){ flushGameSave(); });
-document.addEventListener('visibilitychange', function(){ if (document.hidden) flushGameSave(); });
-window.addEventListener('message', function(e){
-  var g = gameUI; if (!g || !g.frame || e.source !== g.frame.contentWindow) return;
-  var m = e.data; if (!m || m.src !== 'capitals') return;
-  function post(x){ x.src = 'tdc'; try { g.frame.contentWindow.postMessage(x, location.origin && location.origin !== 'null' ? location.origin : '*'); } catch(err){} }
-  if (m.type === 'ready'){ var k = kidInfo(g.kid); post({type:'init', kid:g.kid, name:k.name, lang:k.lang, mute:S.muted, state:gameState(g.kid), max:rules().gamePoints, month:bonusMonth(g.kid), preview:g.preview}); }
-  else if (m.type === 'save' && m.state && typeof m.state === 'object' && !g.preview){ g.pending = m.state; clearTimeout(g.saveT); g.saveT = setTimeout(flushGameSave, 1200); }
-  else if (m.type === 'level'){
-    var r = g.preview ? gameAwardPreview(g.kid, m) : gameAward(g.kid, m);
-    if (r){ if (!g.preview) g.earned = round1(g.earned + r.added); post({type:'award', level:m.level, added:r.added, best:r.best, max:rules().gamePoints, month:bonusMonth(g.kid), preview:g.preview}); }
-  }
-  else if (m.type === 'exit') closeGame(false);
-});
 
 /* =====================================================================
    Rendering core
@@ -1247,7 +1154,7 @@ function ctaTarget(kid, list){
   var tc = list.filter(function(c){ return c.date === today && !isDone(kid, c.date); })[0];
   if (tc) return {ch:tc, label:'Play today’s mission', sub:tc.title};
   var late = list.filter(function(c){ return c.date < today && !isDone(kid, c.date); });
-  if (late.length){ var c = late[late.length-1], s = stationState(kid, c); return {ch:c, label:'Catch up: ' + fmtDate(c.date,{weekday:'long'}), sub:'Worth up to ' + fmtPts(R.maxPoints * s.mult) + ' points'}; }
+  if (late.length){ var c = late[late.length-1], s = stationState(kid, c); return {ch:c, label:(c.gift ? '🎁 ' : 'Catch up: ') + fmtDate(c.date,{weekday:'long'}), sub:c.gift ? 'A surprise is waiting!' : 'Worth up to ' + fmtPts(R.maxPoints * s.mult) + ' points'}; }
   var next = list.filter(function(c){ return c.date > today; })[0];
   return {ch:null, label:'All caught up!', sub:next ? 'Next mission opens ' + relDay(next.date) : 'New missions coming soon'};
 }
@@ -1260,16 +1167,16 @@ function vSide(kid, k, st, list){
   var rk = st.rank;
   return '<aside class="side"><div class="card side-card">' +
     '<div class="side-head"><button class="orb md' + pc(k) + '" data-act="avatar" aria-label="Change avatar">' + avHtml(k) + '</button><div><div class="side-name">' + esc(k.name) + '</div><div class="muted small">Grade ' + esc(k.grade) + '</div></div></div>' +
-    '<div class="rank"><div class="rank-row"><span class="rank-name">' + esc(rk.name) + '</span><span class="muted num">' + (rk.next ? fmtPts(st.total) + ' / ' + rk.next.min + ' to ' + esc(rk.next.name) : 'Top rank!') + '</span></div><div class="bar"><span style="width:' + Math.round(rk.progress*100) + '%"></span></div></div>' +
+    '<div class="rank"><div class="rank-row"><span class="rank-name">' + esc(rk.name) + '</span><span class="muted num">' + (rk.next ? fmtPts(st.month) + ' / ' + rk.next.min + ' to ' + esc(rk.next.name) : 'Top rank!') + '</span></div><div class="bar"><span style="width:' + Math.round(rk.progress*100) + '%"></span></div></div>' +
     '<div class="stat-grid">' +
-      '<div class="stat"><div class="stat-v num">' + fmtPts(st.total) + '</div><div class="stat-l">Total points</div></div>' +
+      '<div class="stat"><div class="stat-v num">' + fmtPts(st.month) + '</div><div class="stat-l">' + esc(fmtDate(todayStr(), {month:'long'})) + ' points</div></div>' +
       '<div class="stat"><div class="stat-v num">' + st.streak + '</div><div class="stat-l">Day streak</div></div>' +
       '<div class="stat"><div class="stat-v num">' + fmtPts(st.week) + '<small>/' + st.weekMax + '</small></div><div class="stat-l">This week</div></div>' +
-      '<div class="stat"><div class="stat-v num">' + st.done + '<small>/' + st.count + '</small></div><div class="stat-l">Missions done</div></div>' +
-    '</div>' + vGameCard(kid) +
+      '<div class="stat"><div class="stat-v num">' + st.monthDone + '<small>/' + st.monthCount + '</small></div><div class="stat-l">Missions this month</div></div>' +
+    '</div>' +
     '<div class="cta-box">' + vCta(kid, list) + '</div>' +
     '<div class="legend"><span><i class="lg today"></i>Today</span><span><i class="lg done"></i>Done</span><span><i class="lg late"></i>Catch up</span><span><i class="lg lock"></i>Locked</span></div>' +
-    '<div class="row gap wrap"><button class="link" data-act="board">' + ic('trophy') + ' Scoreboard</button><button class="link" data-act="howto">' + ic('info') + ' How points work</button></div>' +
+    '<div class="row gap wrap"><button class="link" data-act="board">' + ic('trophy') + ' Scoreboard</button><button class="link" data-act="months">🏆 Monthly scores</button><button class="link" data-act="howto">' + ic('info') + ' How points work</button></div>' +
   '</div></aside>';
 }
 function vStation(kid, c, i, first){
@@ -1282,9 +1189,10 @@ function vStation(kid, c, i, first){
     case 'late': case 'verylate': pill = '<span class="pts late-p num">' + fmtPts(R.maxPoints * s.mult) + ' pts · ' + multLabel(s.mult) + '</span>'; break;
     case 'locked': pill = s.diff === -1 ? '<span class="pts lock-p" data-countdown>' + countdownText() + '</span>' : '<span class="pts lock-p">' + ic('lock') + ' ' + esc(fmtDate(c.date, {weekday:'short'})) + '</span>'; break;
   }
+  if (c.gift && s.state !== 'locked' && s.state !== 'progress') pill = '<span class="pts today-p">🎁</span>';
   var isToday = c.date === todayStr();
   var pr = s.state === 'progress' ? ';--pr:' + Math.round(answered / c.questions.length * 360) + 'deg' : '';
-  var label = s.state === 'locked' ? 'locked until ' + fmtDate(c.date, {weekday:'long'}) : c.title + (s.state === 'done' ? ', done, ' + fmtPts(s.r.points) + ' points' : '');
+  var label = s.state === 'locked' ? 'locked until ' + fmtDate(c.date, {weekday:'long'}) : c.title + (s.state === 'done' && !c.gift ? ', done, ' + fmtPts(s.r.points) + ' points' : '');
   return '<div class="st ' + s.state + (isToday ? ' is-today' : '') + '" data-i="' + i + '" data-id="' + esc(c.id) + '" style="--d:' + (first ? (0.15 + i*0.09).toFixed(2) : '0') + 's">' + pill +
     '<button class="planet" data-act="station" data-id="' + esc(c.id) + '" style="' + planetVars(subj.color) + pr + '" aria-label="' + esc(fmtDate(c.date, {weekday:'long', month:'long', day:'numeric'})) + ': ' + esc(label) + '">' +
       ic(subjIcon(c.subject), 'pic') +
@@ -1292,6 +1200,13 @@ function vStation(kid, c, i, first){
       (s.state === 'done' ? '<span class="badge doneb">' + ic('check') + '</span>' : '') +
     '</button>' +
     '<div class="slabel"><div class="sl-date">' + (isToday ? 'Today' : esc(fmtDate(c.date, {weekday:'short', month:'short', day:'numeric'}))) + '</div><div class="sl-title" dir="auto">' + (s.state === 'locked' ? 'Mystery mission' : esc(c.title)) + '</div></div></div>';
+}
+function vMonthNode(kid, ym, i, first){
+  var ms = monthStats(kid, ym), open = ms.closed || S.preview, name = ymLabel(ym, {month:'long'});
+  var pill = open ? '<span class="pts done-p num">' + star() + ' ' + fmtPts(ms.pts) + '</span>' : '<span class="pts lock-p">' + ic('lock') + ' ' + esc(fmtDate(addDays(monthEnd(ym), 1), {month:'short', day:'numeric'})) + '</span>';
+  return '<div class="st month ' + (open ? 'done' : 'locked') + '" data-i="' + i + '" data-ym="' + ym + '" style="--d:' + (first ? (0.15 + i*0.09).toFixed(2) : '0') + 's">' + pill +
+    '<button class="planet mplanet" data-act="month" data-ym="' + ym + '" aria-label="' + esc(name) + ' summary"><span class="mtro" aria-hidden="true">🏆</span>' + (open ? '' : '<span class="badge lockb">' + ic('lock') + '</span>') + '</button>' +
+    '<div class="slabel"><div class="sl-date">' + esc(name) + ' summary</div><div class="sl-title">' + (open ? ms.done + '/' + ms.count + ' missions · tap for your report' : 'Opens when the month ends') + '</div></div></div>';
 }
 function rocketSvg(){
   return '<svg viewBox="0 0 56 84" aria-hidden="true"><defs><linearGradient id="rkB" x1="0" x2="1"><stop offset="0" stop-color="#C9D2FF"/><stop offset=".45" stop-color="#FFFFFF"/><stop offset="1" stop-color="#9AA6D6"/></linearGradient>' +
@@ -1314,11 +1229,14 @@ function vMap(){
   var top = '<div class="topbar" style="' + kidVars(k.color) + '">' +
     '<button class="icon-btn" data-act="' + (S.preview ? 'pv-exit' : 'logout') + '" aria-label="' + (S.preview ? 'Exit preview' : 'Log out') + '">' + ic(S.preview ? 'back' : 'exit') + '</button>' +
     '<button class="tb-who" data-act="avatar" aria-label="Change avatar"><span class="orb xs' + pc(k) + '">' + avHtml(k) + '</span><span class="tb-name">' + esc(k.name) + '</span></button>' +
-    '<span class="tb-spacer"></span><button class="icon-btn" data-act="board" aria-label="Scoreboard" title="Scoreboard">' + ic('trophy') + '</button><span class="chip gold num" title="Total points">' + star() + ' ' + fmtPts(st.total) + '</span><span class="chip num" title="Day streak">' + flame() + ' ' + st.streak + '</span>' +
+    '<span class="tb-spacer"></span><button class="icon-btn" data-act="board" aria-label="Scoreboard" title="Scoreboard">' + ic('trophy') + '</button><button class="chip gold num" data-act="months" title="Points this month">' + star() + ' ' + fmtPts(st.month) + '</button><span class="chip num" title="Day streak">' + flame() + ' ' + st.streak + '</span>' +
     '<button class="icon-btn" data-act="sound" aria-label="' + (S.muted ? 'Turn sound on' : 'Turn sound off') + '">' + ic(S.muted ? 'soundOff' : 'soundOn') + '</button></div>';
   var banner = S.preview ? '<div class="pv-banner">' + ic('eye') + ' Preview of ' + esc(k.name) + '’s map · everything is unlocked and nothing is saved <button class="link" data-act="pv-exit">Exit preview</button></div>' : '';
-  var stations = list.map(function(c, i){ return vStation(kid, c, i, first); }).join('');
-  var trail = '<div class="trail' + (first ? ' first' : '') + '" id="trail" data-n="' + list.length + '" data-cur="' + cur + '">' +
+  var nodes = [], curN = -1, today0 = todayStr();
+  list.forEach(function(c, i){ if (i === cur) curN = nodes.length; nodes.push(vStation(kid, c, nodes.length, first)); var ym = c.date.slice(0, 7), nx = list[i + 1];
+    if ((!nx || nx.date.slice(0, 7) !== ym) && (nx || today0 > monthEnd(ym))){ if (today0 > monthEnd(ym) && cur >= i) curN = nodes.length; nodes.push(vMonthNode(kid, ym, nodes.length, first)); } });
+  var stations = nodes.join('');
+  var trail = '<div class="trail' + (first ? ' first' : '') + '" id="trail" data-n="' + nodes.length + '" data-cur="' + curN + '">' +
     '<svg class="trail-svg" id="trailSvg" aria-hidden="true"><path class="tr-base" id="trBase"/><path class="tr-glow" id="trGlow"/><path class="tr-prog" id="trProg"/><path id="trRocket" fill="none" stroke="none"/></svg>' +
     '<div class="launch" id="launch">' + launchSvg() + '<div class="launch-label">Launch pad</div><button class="btn btn-ghost sm" data-act="howto">' + ic('info') + ' How to play</button></div>' +
     stations +
@@ -1326,8 +1244,7 @@ function vMap(){
     '<div class="rocket" id="rocket"><div class="rk-in">' + rocketSvg() + '<span class="porthole' + (k.photo ? ' ph' : '') + '">' + avHtml(k) + '</span></div></div>' +
     (list.length ? '' : '<div class="empty-note">No missions yet — check back soon!</div>') + '</div>';
   return top + banner + '<div class="map-layout" style="' + kidVars(k.color) + '">' + vSide(kid, k, st, list) + '<section class="trail-wrap" aria-label="Mission map">' + trail + '</section></div>' +
-    '<div class="cta-float has-game" style="' + kidVars(k.color) + '">' + vCta(kid, list) +
-    '<button class="cta-game" data-act="game" aria-label="Bonus game: ' + esc(GAME.name) + '">' + ic('globe') + '<span>Bonus</span></button></div>';
+    '<div class="cta-float" style="' + kidVars(k.color) + '">' + vCta(kid, list) + '</div>';
 }
 function splineSegs(p){
   var s = [];
@@ -1414,15 +1331,16 @@ function vIntro(){
   var practice = S.preview, maxPts = practice ? R.maxPoints : R.maxPoints * s.mult, note = '';
   if (practice) note = '<div class="callout">' + ic('eye') + '<span>' + esc(t.preview) + '</span></div>';
   else if (s.state === 'progress') note = '<div class="callout go">' + ic('play') + '<span>' + fmtX(t.resume((s.r.answers || []).length, n), rtl) + '</span></div>';
+  else if (c.gift) note = '';
   else if (s.state === 'late' || s.state === 'verylate') note = '<div class="callout late">' + ic('clock') + '<span>' + fmtX(t.lateNote(fmtDateL(c.date, L, {weekday:'long'}), s.mult, maxPts), rtl) + '</span></div>';
   var label = s.state === 'progress' ? t.cont : practice ? t.tryIt : t.start;
   return '<div class="screen" dir="' + (rtl ? 'rtl' : 'ltr') + '" lang="' + L + '" style="' + kidVars(k.color) + '"><button class="btn btn-ghost sm back" data-act="back-map">' + ic('back', 'dirflip') + ' ' + esc(t.map) + '</button>' +
     '<section class="card brief"><div class="big-planet" style="' + planetVars(subj.color) + '">' + ic(subjIcon(c.subject), 'pic') + (c.emoji ? '<span class="bp-emoji" aria-hidden="true">' + esc(c.emoji) + '</span>' : '') + '</div>' +
     '<div class="eyebrow">' + esc(t.subj[c.subject] || subj.label) + ' · ' + esc(fmtDateL(c.date, L, {weekday:'long', month:'long', day:'numeric'})) + '</div>' +
     '<h1 class="brief-title" dir="auto">' + esc(c.title) + '</h1>' + (c.intro ? '<p class="brief-intro">' + fmtX(c.intro, rtl) + '</p>' : '') +
-    '<div class="chips"><span class="chip">' + ic('clock') + ' ' + fmtX(t.minutes(c.minutes), rtl) + '</span><span class="chip">' + ic('question') + ' ' + fmtX(t.questions(n), rtl) + '</span><span class="chip gold">' + star() + ' ' + fmtX(t.upTo(maxPts), rtl) + '</span></div>' +
+    '<div class="chips"><span class="chip">' + ic('clock') + ' ' + fmtX(t.minutes(c.minutes), rtl) + '</span>' + (c.gift ? '<span class="chip gold">🎁</span>' : '<span class="chip">' + ic('question') + ' ' + fmtX(t.questions(n), rtl) + '</span><span class="chip gold">' + star() + ' ' + fmtX(t.upTo(maxPts), rtl) + '</span>') + '</div>' +
     note + '<button class="btn btn-gold big" data-act="start" data-id="' + esc(c.id) + '">' + ic('play') + ' ' + esc(label) + '</button>' +
-    '<p class="muted small">' + esc(t.tip) + '</p></section></div>';
+    (c.gift ? '' : '<p class="muted small">' + esc(t.tip) + '</p>') + '</section></div>';
 }
 function buildResultDoc(P, final){
   var d = {kid:P.kid, date:P.date, title:P.ch.title, subject:P.ch.subject, status:final ? 'done' : 'in_progress', startedAt:P.startedAt, startedDay:P.startedDay,
@@ -1462,6 +1380,7 @@ function prepQuestion(){
 }
 function vAnswerArea(q, t, rtl){
   var P = S.play, U = P.ui, ch = P.checked, dis = ch ? ' disabled' : '';
+  if (q.type === 'read') return ch ? '' : '<div class="read-row"><button class="btn btn-gold big" data-act="read">' + txt(q.btn || '😂') + '</button></div>';
   if (q.type === 'mc'){
     var short = q.options.every(function(o){ return o.length <= 22; });
     return '<div class="opts' + (short ? ' grid2' : '') + '">' + q.options.map(function(o, i){
@@ -1540,6 +1459,9 @@ function givenText(q, g, t){
   return '';
 }
 function vFeedback(q, t, rtl){
+  if (q.type === 'read'){ var lastR = S.play.answers.length >= S.play.ch.questions.length;
+    return (q.explain ? '<div class="fb read" role="status"><div class="fb-ic">😂</div><div><p class="fb-exp">' + fmtX(q.explain, rtl) + '</p></div></div>' : '') +
+    '<div class="next-row"><button class="btn btn-gold" data-act="next" id="nextBtn">' + esc(lastR ? t.finish : (q.next || t.next)) + ' ' + ic('next', 'dirflip') + '</button></div>'; }
   var P = S.play, s = P.ui.score, cls = s >= .999 ? 'ok' : s <= .001 ? 'no' : 'part';
   var title = cls === 'ok' ? pick(t.ok, P.idx) : cls === 'no' ? pick(t.no, P.idx) : t.part(Math.round(s * 100));
   var last = P.answers.length >= P.ch.questions.length;
@@ -1570,7 +1492,7 @@ function vPlay(){
     '<article class="card qcard' + (enter ? ' enter' : '') + '">' +
       (passage ? '<details class="passage" open><summary>' + ic('english') + ' ' + esc(t.readText) + '</summary><div class="passage-body" dir="' + pdir + '">' + fmtX(passage, pdir === 'rtl') + '</div></details>' : '') +
       (visual ? '<div class="visual">' + visual + '</div>' : '') +
-      '<div class="qnum">' + esc(t.qOf(P.idx + 1, n)) + '</div><h2 class="prompt">' + fmtX(q.q, rtl) + '</h2>' +
+      (q.type === 'read' ? '' : '<div class="qnum">' + esc(t.qOf(P.idx + 1, n)) + '</div>') + '<h2 class="prompt">' + fmtX(q.q, rtl) + '</h2>' +
       (q.hint && !P.checked ? (P.ui.hint ? '<div class="hint-box">' + ic('bulb') + ' ' + fmtX(q.hint, rtl) + '</div>' : '<button class="hint-btn" data-act="hint">' + ic('bulb') + ' ' + esc(t.hint) + '</button>') : '') +
       vAnswerArea(q, t, rtl) + (P.checked ? vFeedback(q, t, rtl) : '') +
     '</article></div>';
@@ -1667,8 +1589,8 @@ function vResult(){
       '<span class="op">=</span><span class="res-pts"><b id="resPts">' + fmtPts(shown ? f.points : 0) + '</b>' + star() + '</span></div>'
     : '<div class="callout">' + ic('eye') + '<span>' + esc(t.noPoints(P.returnTo === 'admin' || S.preview)) + '</span></div>';
   var extra = '';
-  if (scored){ var before = kidTotal(P.kid, P.date), after = round1(before + f.points), r0 = rankFor(before), r1 = rankFor(after);
-    extra = (r1.name !== r0.name ? '<div class="rankup">' + ic('sparkle') + ' ' + esc(t.newRank(r1.name)) + '</div>' : '') + '<p class="muted">' + esc(t.total) + ' <b class="num" style="color:var(--gold)">' + fmtPts(after) + '</b></p>'; }
+  if (scored){ var before = monthStats(P.kid, P.date.slice(0, 7), P.date).pts, after = round1(before + f.points), r0 = rankFor(before), r1 = rankFor(after);
+    extra = (r1.name !== r0.name ? '<div class="rankup">' + ic('sparkle') + ' ' + esc(t.newRank(r1.name)) + '</div>' : '') + '<p class="muted">' + esc(t.mtotal) + ' <b class="num" style="color:var(--gold)">' + fmtPts(after) + '</b></p>'; }
   var fun = P.ch.funFact ? '<div class="funfact">' + ic('bulb') + '<div><b>' + esc(t.fun) + '</b><span>' + fmtX(P.ch.funFact, rtl) + '</span></div></div>' : '';
   return '<div class="screen" dir="' + (rtl ? 'rtl' : 'ltr') + '" lang="' + L + '" style="' + kidVars(k.color) + '"><section class="card result"><div class="stars" aria-label="' + nStars + ' / 3">' + stars + '</div>' +
     '<h1>' + esc(head) + '</h1><p class="muted">' + fmtX(t.sub(fmtPts(round1(P.earned)), n, pct >= 40), rtl) + '</p>' +
@@ -1727,7 +1649,6 @@ function vHowto(){
     '<li><span class="r-ic late">' + ic('clock') + '</span><div><b>Missed a day? You can still catch up.</b> In the next ' + (R.lateDays === 1 ? 'day' : R.lateDays + ' days') + ' you earn ' + multWord(R.lateMult) + ' of the points. After that, ' + multWord(R.veryLateMult) + '.</div></li>' +
     '<li><span class="r-ic">' + ic('check') + '</span><div><b>Every answer counts.</b> Once you check an answer it’s locked in, so read carefully.</div></li>' +
     '<li><span class="r-ic">' + flame() + '</span><div><b>Keep your streak alive</b> by finishing each mission on its own day.</div></li>' +
-    (R.gamePoints > 0 ? '<li><span class="r-ic gold">' + ic('globe') + '</span><div><b>Bonus game: ' + GAME.name + '.</b> Every level you finish earns up to ' + fmtPts(R.gamePoints) + ' bonus points. Each step-by-step hint lowers it. Bonus points count on the day you earn them, so they add to this week and this month.</div></li>' : '') +
     '</ul><button class="btn btn-gold" data-act="close-modal">Got it!</button></div></div>';
 }
 function boardRange(mode, off){
@@ -1752,9 +1673,7 @@ function boardData(rg){
     var k = kidInfo(kk.id), per = {}, pts = 0, done = 0, pct = 0, open = 0;
     S.results.forEach(function(r){ if (r.kid === k.id && r.status === 'done' && r.date >= rg.a && r.date <= rg.b){ var v = Number(r.points) || 0; per[r.date] = (per[r.date] || 0) + v; pts += v; done++; pct += Number(r.percent) || 0; } });
     S.challenges.forEach(function(c){ if (c.kid === k.id && c.date >= rg.a && c.date <= rg.b && c.date <= today) open++; });
-    var bonus = 0;
-    gameDocs(k.id).forEach(function(d){ var days = d.days || {}; Object.keys(days).forEach(function(day){ if (day >= rg.a && day <= rg.b){ var v = Number(days[day]) || 0; per[day] = (per[day] || 0) + v; pts += v; bonus += v; } }); });
-    return {k:k, per:per, pts:round1(pts), done:done, open:open, avg:done ? Math.round(pct / done) : 0, bonus:round1(bonus)};
+    return {k:k, per:per, pts:round1(pts), done:done, open:open, avg:done ? Math.round(pct / done) : 0};
   });
 }
 function boardChart(rg, rows){
@@ -1789,7 +1708,7 @@ function vBoard(m){
     return '<div class="bd-row" style="' + kidVars(r.k.color) + '"><span class="orb sm' + pc(r.k) + '">' + avHtml(r.k) + (isLead ? '<span class="crown" aria-hidden="true">👑</span>' : '') + '</span>' +
       '<div class="bd-main"><div class="bd-top"><b>' + esc(r.k.name) + '</b><span class="bd-pts num">' + star() + ' ' + fmtPts(r.pts) + '</span></div>' +
       '<div class="bar"><span style="width:' + Math.round(r.pts / maxBar * 100) + '%"></span></div>' +
-      '<div class="muted small num">' + r.done + ' of ' + r.open + ' missions done' + (r.done ? ' · ' + r.avg + '% correct on average' : '') + (r.bonus ? ' · +' + fmtPts(r.bonus) + ' from the bonus game' : '') + '</div></div></div>';
+      '<div class="muted small num">' + r.done + ' of ' + r.open + ' missions done' + (r.done ? ' · ' + r.avg + '% correct on average' : '') + '</div></div></div>';
   }).join('');
   var note = top === 0 ? 'No points yet in this period.' : lead.length > 1 ? 'It’s a tie! 🤝' : esc(lead[0].k.name) + ' is in the lead' + (rows.length > 1 ? ' by ' + fmtPts(round1(top - Math.max.apply(null, rows.filter(function(r){ return r !== lead[0]; }).map(function(r){ return r.pts; })))) + ' points' : '') + '.';
   var daily = '';
@@ -1805,6 +1724,31 @@ function vBoard(m){
     '<div class="bd-sec">Points added up, day by day</div>' + boardChart(rg, rows) +
     '<div class="legend center">' + rows.map(function(r){ return '<span><span class="kdot" style="--c:' + r.k.color + '"></span>' + esc(r.k.name) + '</span>'; }).join('') + '</div>' +
     daily + '</div></div>';
+}
+function vMonthModal(md){
+  var kid = md.kid, k = kidInfo(kid), ms = monthStats(kid, md.ym), all = kidsList().map(function(x){ return {k:kidInfo(x.id), s:monthStats(x.id, md.ym)}; });
+  var top = Math.max.apply(null, all.map(function(a){ return a.s.pts; })), lead = all.filter(function(a){ return a.s.pts === top && top > 0; });
+  var cell = function(v, l){ return '<div class="stat"><div class="stat-v num">' + v + '</div><div class="stat-l">' + l + '</div></div>'; };
+  return ovl() + '<div class="card modal wide" role="dialog" aria-modal="true" aria-labelledby="ms-t" style="' + kidVars(k.color) + '"><button class="icon-btn close" data-act="close-modal" aria-label="Close">' + ic('x') + '</button>' +
+    '<h2 id="ms-t">🏆 ' + esc(ymLabel(md.ym)) + ' — mission report</h2>' +
+    '<div class="ms-hero"><span class="orb md' + pc(k) + '">' + avHtml(k) + '</span><div class="ms-pts num">' + star() + ' ' + fmtPts(ms.pts) + '<small class="muted"> / ' + ms.max + '</small></div><div class="rank-name">' + esc(ms.rank.name) + '</div></div>' +
+    '<div class="ms-grid">' + cell(ms.done + '<small>/' + ms.count + '</small>', 'Missions done') + cell(ms.avg + '%', 'Correct on average') + cell(ms.perfect, 'Perfect missions (100%)') + cell(ms.onTime, 'Done on time') + '</div>' +
+    (ms.best ? '<p class="muted">Best mission: <b dir="auto">' + esc(ms.best.title) + '</b> · ' + star() + ' ' + fmtPts(ms.best.pts) + '</p>' : '') +
+    (all.length > 1 ? '<div class="bd-sec">The whole crew this month</div>' + all.map(function(a){ return '<div class="bd-row" style="' + kidVars(a.k.color) + '"><span class="orb sm' + pc(a.k) + '">' + avHtml(a.k) + (lead.length === 1 && lead[0] === a ? '<span class="crown" aria-hidden="true">👑</span>' : '') + '</span><div class="bd-main"><div class="bd-top"><b>' + esc(a.k.name) + '</b><span class="bd-pts num">' + star() + ' ' + fmtPts(a.s.pts) + '</span></div><div class="bar"><span style="width:' + Math.round(a.s.pts / Math.max(1, a.s.max) * 100) + '%"></span></div></div></div>'; }).join('') : '') +
+    '<p class="muted small">A new month starts a fresh count — every kid begins again from Cadet.</p>' +
+    '<div class="modal-actions"><button class="btn btn-ghost" data-act="months">🏆 All months</button><button class="btn btn-gold" data-act="close-modal">Back to the map</button></div></div></div>';
+}
+function vMonthsModal(){
+  var kids = kidsList().map(function(x){ return kidInfo(x.id); }), months = {};
+  kids.forEach(function(k){ kidMonths(k.id).forEach(function(m){ months[m] = 1; }); });
+  var ms = Object.keys(months).sort().reverse();
+  var win = {}; ms.forEach(function(m){ var best = -1, who = []; kids.forEach(function(k){ var p = monthStats(k.id, m).pts; if (p > best){ best = p; who = [k.id]; } else if (p === best) who.push(k.id); }); win[m] = best > 0 && who.length === 1 ? who[0] : null; });
+  var body = kids.map(function(k){
+    var rows = ms.map(function(m){ var x = monthStats(k.id, m); if (!x.count) return ''; return '<tr><td>' + esc(ymLabel(m)) + (x.closed ? '' : ' <span class="muted small">(now)</span>') + '</td><td class="num"><b>' + fmtPts(x.pts) + '</b></td><td class="num">' + x.done + '/' + x.count + '</td><td class="num">' + x.avg + '%</td><td>' + esc(x.rank.name) + '</td><td>' + (win[m] === k.id && x.closed ? '👑' : '') + '</td></tr>'; }).join('');
+    return '<div class="ms-kid" style="' + kidVars(k.color) + '"><span class="orb sm' + pc(k) + '">' + avHtml(k) + '</span><b>' + esc(k.name) + '</b></div><table class="ms-tbl"><tr><th>Month</th><th>Points</th><th>Missions</th><th>Avg</th><th>Rank</th><th></th></tr>' + rows + '</table>';
+  }).join('');
+  return ovl() + '<div class="card modal wide" role="dialog" aria-modal="true" aria-labelledby="mss-t"><button class="icon-btn close" data-act="close-modal" aria-label="Close">' + ic('x') + '</button>' +
+    '<h2 id="mss-t">🏆 Monthly scores</h2><p class="muted small">Points start from zero every month. 👑 = winner of a finished month.</p>' + body + '</div></div>';
 }
 function vAvatarModal(){
   var k = kidInfo(S.kid);
@@ -1839,6 +1783,8 @@ function renderModal(){
     else if (md.kind === 'confirm') h = vConfirm(md);
     else if (md.kind === 'result') h = vResultModal(md.id);
     else if (md.kind === 'board') h = vBoard(md);
+    else if (md.kind === 'month') h = vMonthModal(md);
+    else if (md.kind === 'months') h = vMonthsModal(md);
   }
   m.innerHTML = h; S.modalFresh = false;
 }
@@ -1877,7 +1823,6 @@ function vAOverview(){
       '<div class="stat-grid"><div class="stat"><div class="stat-v num">' + fmtPts(st.total) + '</div><div class="stat-l">Total points</div></div><div class="stat"><div class="stat-v num">' + fmtPts(st.week) + '<small>/' + st.weekMax + '</small></div><div class="stat-l">This week</div></div>' +
       '<div class="stat"><div class="stat-v num">' + st.streak + '</div><div class="stat-l">Day streak</div></div><div class="stat"><div class="stat-v num">' + st.done + '<small>/' + st.count + '</small></div><div class="stat-l">Missions done</div></div></div>' +
       '<div class="ahead' + (ah.days < 2 ? ' warn' : '') + '">' + ic('calendar') + ' ' + esc(ah.text) + '</div><div class="muted small">' + ic('clock') + ' ' + esc(lastSeen(k.id)) + '</div>' +
-      '<div class="muted small num">' + ic('globe') + ' ' + GAME.name + ': ' + gameDocs(k.id).length + '/' + GAME.levels + ' levels · +' + fmtPts(bonusPts(k.id)) + ' points (this month +' + fmtPts(bonusMonth(k.id)) + ')</div>' +
       '<div class="row gap"><button class="btn btn-ghost sm" data-act="board">' + ic('trophy') + ' Scoreboard</button><button class="btn btn-ghost sm" data-act="a-preview" data-kid="' + esc(k.id) + '">' + ic('eye') + ' Preview ' + esc(k.name) + '’s map</button></div></div>';
   }).join('');
   var days = []; for (var i = 0; i < 14; i++) days.push(addDays(today, i));
@@ -1934,12 +1879,12 @@ function vAActivity(){
       '<div class="small num">This week: <b>' + wk.length + '</b> login' + (wk.length === 1 ? '' : 's') + ' · <b>' + durTxt(mins) + '</b> in total</div></div></div>';
   }).join('');
   var byDay = new Map(); all.slice(0, 200).forEach(function(x){ if (!byDay.has(x.day)) byDay.set(x.day, []); byDay.get(x.day).push(x); });
-  var lab = {start:'Started', resume:'Continued', finish:'Finished', game:GAME.name};
+  var lab = {start:'Started', resume:'Continued', finish:'Finished'};
   var days = Array.from(byDay.keys()).map(function(d){
     return '<div class="act-day"><div class="act-dh">' + esc(d === today ? 'Today' : d === addDays(today, -1) ? 'Yesterday' : fmtDate(d, {weekday:'long', month:'short', day:'numeric'})) + '</div>' +
       byDay.get(d).map(function(x){
         var k = kidInfo(x.kid), m = durMin(x.start, x.last), live = !x.ended && Date.now() - Date.parse(x.last) < 150000;
-        var acts = (x.acts || []).map(function(e){ return '<span class="chip sm' + (e.a === 'finish' || e.a === 'game' ? ' gold' : '') + '">' + esc(hm(e.t)) + ' · ' + esc(lab[e.a] || e.a) + ': <bdi>' + esc(e.title) + '</bdi>' + (e.a === 'finish' ? ' · ' + star() + ' ' + fmtPts(e.pts) + (e.pct != null ? ' (' + e.pct + '%)' : '') : e.a === 'game' ? ' · ' + star() + ' +' + fmtPts(e.pts) + (e.score != null ? ' (' + e.score + '/100)' : '') : '') + '</span>'; }).join('');
+        var acts = (x.acts || []).map(function(e){ return '<span class="chip sm' + (e.a === 'finish' ? ' gold' : '') + '">' + esc(hm(e.t)) + ' · ' + esc(lab[e.a] || e.a) + ': <bdi>' + esc(e.title) + '</bdi>' + (e.a === 'finish' ? ' · ' + star() + ' ' + fmtPts(e.pts) + (e.pct != null ? ' (' + e.pct + '%)' : '') : '') + '</span>'; }).join('');
         return '<div class="act-row" style="' + kidVars(k.color) + '"><span class="orb xs' + pc(k) + '">' + avHtml(k) + '</span><div class="act-main"><div><b>' + esc(k.name) + '</b> <span class="num">' + esc(hm(x.start)) + '–' + esc(hm(x.last)) + '</span> <span class="muted small">· ' + (live ? '<span class="live">● online now</span>' : esc(durTxt(m))) + ' · ' + esc(x.device || '') + '</span></div>' +
           '<div class="chips left">' + (acts || '<span class="muted small">Looked at the map, no mission started</span>') + '</div></div></div>';
       }).join('') + '</div>';
@@ -1953,8 +1898,7 @@ function vAResults(){
   S.results.forEach(function(r){ if (r.date) dates.add(r.date); });
   var ds = Array.from(dates).sort().reverse();
   var head = '<tr><th>Date</th>' + kids.map(function(k){ return '<th><span class="kdot" style="--c:' + k.color + '"></span>' + esc(k.name) + '</th>'; }).join('') + '</tr>';
-  var tot = '<tr class="tot"><td>Total</td>' + kids.map(function(k){ return '<td class="num">' + star() + ' ' + fmtPts(kidTotal(k.id)) + '</td>'; }).join('') + '</tr>' +
-    '<tr><td><b>Bonus game</b> <span class="muted small">' + esc(GAME.name) + '</span></td>' + kids.map(function(k){ return '<td class="num">+' + fmtPts(bonusPts(k.id)) + ' <span class="muted small">· ' + gameDocs(k.id).length + '/' + GAME.levels + ' levels</span></td>'; }).join('') + '</tr>';
+  var tot = '<tr class="tot"><td>Total</td>' + kids.map(function(k){ return '<td class="num">' + star() + ' ' + fmtPts(kidTotal(k.id)) + '</td>'; }).join('') + '</tr>';
   var rows = ds.map(function(d){ return '<tr><td><b>' + esc(fmtDate(d, {weekday:'short'})) + '</b> ' + esc(fmtDate(d, {month:'short', day:'numeric'})) + '</td>' + kids.map(function(k){ return '<td>' + resultCell(k.id, d) + '</td>'; }).join('') + '</tr>'; }).join('');
   return '<div class="card pad"><div class="table-wrap"><table class="rtable"><thead>' + head + '</thead><tbody>' + tot + (rows || '<tr><td colspan="' + (kids.length + 1) + '" class="muted">No results yet — the first missions open soon.</td></tr>') + '</tbody></table></div></div>' +
     '<p class="muted small">Tap a result to see every answer. A parent can reset an attempt so the mission can be played again.</p>';
@@ -2147,9 +2091,7 @@ function vASettings(){
     '<div class="card pad"><h3>Points rules</h3><div class="grid2" style="margin-top:12px"><div class="field"><label for="s-max">Max points per day</label><input id="s-max" type="number" min="1" max="100" value="' + R.maxPoints + '"></div>' +
     '<div class="field"><label for="s-lateDays">Late days with reduced points</label><input id="s-lateDays" type="number" min="0" max="14" value="' + R.lateDays + '"></div>' +
     '<div class="field"><label for="s-lateMult">Points in those days</label><select id="s-lateMult">' + multOpts(R.lateMult) + '</select></div>' +
-    '<div class="field"><label for="s-vlateMult">Points after that</label><select id="s-vlateMult">' + multOpts(R.veryLateMult) + '</select></div>' +
-    '<div class="field"><label for="s-game">Bonus game: max points per level</label><input id="s-game" type="number" min="0" max="20" step="0.5" value="' + R.gamePoints + '"></div></div>' +
-    '<p class="muted small" style="margin:10px 0 0">' + esc(GAME.name) + ': a level finished without hints earns the full amount, and each step-by-step hint lowers it by a tenth. 0 turns the bonus points off.</p></div></div>' +
+    '<div class="field"><label for="s-vlateMult">Points after that</label><select id="s-vlateMult">' + multOpts(R.veryLateMult) + '</select></div></div></div></div>' +
     '<div class="ed-bar"><button class="btn btn-gold" data-act="s-save">' + ic('check') + ' Save settings</button></div>';
 }
 function saveSettings(){
@@ -2168,9 +2110,7 @@ function saveSettings(){
   var max = Number(($('#s-max') || {}).value), ld = Number(($('#s-lateDays') || {}).value);
   if (!(max >= 1 && max <= 100)) errors.push('Max points must be between 1 and 100.');
   if (!(ld >= 0 && ld <= 14)) errors.push('Late days must be between 0 and 14.');
-  var gp = Number(($('#s-game') || {}).value);
-  if (!(gp >= 0 && gp <= 20)) errors.push('Bonus game points must be between 0 and 20.');
-  cfg.rules = {maxPoints:Math.round(max), lateDays:Math.round(ld), lateMult:Number($('#s-lateMult').value), veryLateMult:Number($('#s-vlateMult').value), gamePoints:round1(gp)};
+  cfg.rules = {maxPoints:Math.round(max), lateDays:Math.round(ld), lateMult:Number($('#s-lateMult').value), veryLateMult:Number($('#s-vlateMult').value)};
   if (errors.length){ S.admin.settingsErrors = errors; render(false); window.scrollTo(0, 0); return; }
   S.admin.settingsErrors = null;
   var seq = dbSetRetry('config/app', cfg);
@@ -2199,12 +2139,14 @@ var A = {
   'open': function(el){ S.sel = el.getAttribute('data-id'); Sound.tap(); go('intro'); },
   'howto': function(){ openModal({kind:'howto'}); },
   'board': function(){ openModal({kind:'board', mode:'week', off:0}); },
-  'game': function(){ Sound.init(); Sound.tap(); openGame(); },
   'board-mode': function(el){ var m = S.modal; if (!m || m.kind !== 'board') return; m.mode = el.getAttribute('data-m'); m.off = 0; Sound.tap(); renderModal(); },
   'board-nav': function(el){ var m = S.modal; if (!m || m.kind !== 'board') return; m.off = Math.min(0, m.off + Number(el.getAttribute('data-d'))); Sound.tap(); renderModal(); },
   'start': function(el){ startMission(el.getAttribute('data-id'), S.preview ? 'practice' : 'scored', {returnTo:'map'}); },
   'back-map': function(){ go(S.kid ? 'map' : 'home'); },
   'mc': function(el){ answer(+el.getAttribute('data-i'), el); },
+  'read': function(el){ answer(0, el); },
+  'month': function(el){ var ym = el.getAttribute('data-ym'); if (!S.preview && todayStr() <= monthEnd(ym)){ toast('🏆 Opens on ' + esc(fmtDate(addDays(monthEnd(ym), 1), {month:'long', day:'numeric'}))); return; } openModal({kind:'month', ym:ym, kid:S.kid}); },
+  'months': function(){ openModal({kind:'months'}); },
   'tf': function(el){ answer(el.getAttribute('data-v') === 'true', el); },
   'nk': function(el){ numKey(el.getAttribute('data-k')); },
   'input-check': function(el){ checkInputAnswer(el); },
