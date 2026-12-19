@@ -843,7 +843,7 @@ var App = {
     var h='';
     if(q.type==='fill'){
       var parts=q.sentence.split('___');
-      h+='<div class="qprompt">השלימי את המשפט במילה מהתיבה. שימי לב לצורה: אולי צריך ‎-ed, ‎-ing או ‎-s</div>';
+      h+='<div class="qprompt">השלימי את המשפט במילה מהתיבה. שימי לב לצורה: אולי צריך להוסיף <bdi dir="ltr" class="en">-ed</bdi>, <bdi dir="ltr" class="en">-ing</bdi> או <bdi dir="ltr" class="en">-s</bdi></div>';
       h+='<div class="wbtitle">Word Box</div><div class="wordbox en">'+q.box.map(function(b){return '<span onclick="App.fillBox(\''+b+'\')">'+b+'</span>'}).join('')+'</div>';
       h+='<div class="qsent en">'+esc(parts[0])+'<span class="blank" id="blankShow">&nbsp;</span>'+esc(parts[1]||'')+'</div>';
       h+='<input class="answer" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type the word…" oninput="App.mirror()">';
