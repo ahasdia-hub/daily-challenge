@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1730">
+<title>מרתון מילים · Vocabulary Marathon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1730; --navy2:#12224a; --navy3:#1b3168; --line:rgba(255,255,255,.09);
+  --gold:#e3b341; --gold2:#f6d27a; --goldpale:#fff4d6;
+  --txt:#eef2ff; --muted:#9fb0d6; --ok:#2fd08a; --okbg:rgba(47,208,138,.13);
+  --bad:#ff6b7a; --badbg:rgba(255,107,122,.13); --blue:#6aa8ff; --pink:#ff8fc8; --violet:#b69bff; --teal:#4fe0d0;
+  --r:22px; --shadow:0 18px 50px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:'Heebo',Arial,Tahoma,sans-serif;color:var(--txt);background:var(--navy);overflow-x:hidden;line-height:1.5}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 600px at 85% -10%,rgba(106,168,255,.22),transparent 60%),
+  radial-gradient(800px 600px at -10% 110%,rgba(227,179,65,.16),transparent 60%),
+  linear-gradient(160deg,#0b1730 0%,#0e1d40 55%,#0a1428 100%)}
+body::after{content:'';position:fixed;inset:0;z-index:-1;opacity:.5;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.2px);background-size:46px 46px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 70%)}
+.en{font-family:'Nunito','Heebo',Arial,sans-serif;direction:ltr;unicode-bidi:isolate}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input{font-family:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+.screen{display:none;animation:in .35s ease}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),#c98b16);color:#1a1200;font-weight:900;font-family:'Nunito';font-size:19px;box-shadow:0 6px 18px rgba(227,179,65,.35)}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:-3px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.dot.cloud{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.dot.local{background:var(--gold)}
+.iconbtn{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);display:grid;place-items:center;font-size:18px}
+.iconbtn:hover{background:rgba(255,255,255,.12)}
+
+/* cards */
+.card{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+.h1{font-size:30px;font-weight:900;line-height:1.15;letter-spacing:-.3px}
+.h2{font-size:21px;font-weight:800;margin-bottom:10px}
+.sub{color:var(--muted);font-size:15px}
+.gold{color:var(--gold2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:600px){.grid3{grid-template-columns:1fr 1fr}.h1{font-size:25px}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 22px;border-radius:16px;font-weight:800;font-size:17px;transition:transform .12s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#cf951d);color:#231800;box-shadow:0 10px 26px rgba(227,179,65,.35)}
+.btn.primary:hover{box-shadow:0 14px 34px rgba(227,179,65,.5)}
+.btn.ghost{background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+/* login */
+.login{min-height:calc(100vh - 40px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.medal{width:96px;height:96px;border-radius:30px;display:grid;place-items:center;font-size:46px;background:linear-gradient(135deg,#1e3a7a,#0f2150);border:1px solid rgba(227,179,65,.45);box-shadow:0 0 0 8px rgba(227,179,65,.07),0 20px 50px rgba(0,0,0,.45);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.pins{display:flex;gap:14px;direction:ltr;margin:6px 0}
+.pins span{width:18px;height:18px;border-radius:50%;border:2px solid rgba(227,179,65,.55);transition:.2s}
+.pins span.f{background:var(--gold);border-color:var(--gold);box-shadow:0 0 14px rgba(227,179,65,.7)}
+.pins.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.pad{display:grid;grid-template-columns:repeat(3,78px);gap:12px;direction:ltr}
+.pad button{height:68px;border-radius:20px;font-size:26px;font-weight:700;font-family:'Nunito';background:rgba(255,255,255,.07);border:1px solid var(--line);transition:.12s}
+.pad button:active{background:rgba(227,179,65,.25);transform:scale(.95)}
+.pad .k0{grid-column:2}
+.err{color:var(--bad);min-height:22px;font-weight:600}
+
+/* home */
+.hero{position:relative;overflow:hidden;padding:24px}
+.hero::after{content:'';position:absolute;inset:auto -60px -80px auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(227,179,65,.28),transparent 70%)}
+.count{display:inline-flex;align-items:baseline;gap:6px;margin-top:14px;padding:9px 14px;border-radius:14px;background:rgba(227,179,65,.12);border:1px solid rgba(227,179,65,.35);color:var(--goldpale);font-weight:700}
+.count b{font-size:22px;font-family:'Nunito'}
+.stat{padding:16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line);text-align:center}
+.stat .v{font-size:28px;font-weight:900;font-family:'Nunito';color:var(--gold2)}
+.stat .l{font-size:13px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tile{text-align:right;padding:18px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.05);transition:.18s;position:relative;overflow:hidden}
+.tile:hover{transform:translateY(-3px);background:rgba(255,255,255,.09);border-color:rgba(227,179,65,.4)}
+.tile .ic{font-size:30px;margin-bottom:6px}
+.tile b{display:block;font-size:17px}
+.tile span{font-size:13px;color:var(--muted)}
+.tile.big{grid-column:1/-1;background:linear-gradient(135deg,rgba(227,179,65,.22),rgba(227,179,65,.06));border-color:rgba(227,179,65,.45)}
+.tile.big b{font-size:21px}
+@media(max-width:520px){.tiles{grid-template-columns:1fr}}
+
+/* setup */
+.setcard{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;border:2px solid var(--gold);background:rgba(227,179,65,.08)}
+.book{width:52px;height:64px;border-radius:8px 12px 12px 8px;background:linear-gradient(135deg,#3b2a7a,#1b1446);display:grid;place-items:center;font-size:26px;box-shadow:inset 4px 0 0 rgba(255,255,255,.15)}
+.label{font-weight:700;margin:22px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:12px 18px;border-radius:14px;background:rgba(255,255,255,.06);border:1.5px solid var(--line);font-weight:700;font-size:16px;transition:.15s;font-family:'Nunito','Heebo'}
+.chip.on{background:var(--gold);color:#241900;border-color:var(--gold);box-shadow:0 6px 18px rgba(227,179,65,.35)}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.types{grid-template-columns:1fr}}
+.type{display:flex;gap:12px;align-items:center;text-align:right;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:rgba(255,255,255,.04);transition:.15s}
+.type .tic{width:44px;height:44px;flex:none;border-radius:13px;display:grid;place-items:center;font-size:21px;background:rgba(255,255,255,.07)}
+.type b{display:block;font-size:15.5px}
+.type span{font-size:12.5px;color:var(--muted)}
+.type .chk{margin-inline-start:auto;width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;flex:none}
+.type.on{border-color:rgba(227,179,65,.7);background:rgba(227,179,65,.08)}
+.type.on .chk{background:var(--gold);border-color:var(--gold);color:#241900}
+.summaryline{margin-top:22px;padding:16px;border-radius:16px;background:rgba(0,0,0,.18);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.summaryline b{font-family:'Nunito';font-size:24px;color:var(--gold2)}
+
+/* quiz */
+.qtop{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.bar{flex:1;height:12px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .4s}
+.qmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;font-weight:700;font-size:13.5px}
+.t-fill{background:rgba(106,168,255,.16);color:#b9d6ff}
+.t-en{background:rgba(255,143,200,.15);color:#ffc3e2}
+.t-he{background:rgba(79,224,208,.14);color:#aef3ea}
+.t-def{background:rgba(182,155,255,.16);color:#d9ccff}
+.t-use{background:rgba(227,179,65,.16);color:var(--goldpale)}
+.mini{display:flex;gap:8px}
+.mini .pill{font-family:'Nunito','Heebo';font-weight:700}
+.qcard{padding:24px 22px 22px}
+.qprompt{font-size:15px;color:var(--muted);margin-bottom:12px;font-weight:600}
+.qbig{font-size:34px;font-weight:900;text-align:center;margin:10px 0 18px;line-height:1.2}
+.qbig.en{font-size:38px;color:var(--goldpale)}
+.qdef{font-size:22px;font-weight:700;text-align:center;line-height:1.45;margin:6px 0 18px;color:var(--goldpale)}
+.qsent{font-size:22px;line-height:1.7;font-weight:600;margin:4px 0 16px;text-align:left}
+.blank{display:inline-block;min-width:120px;border-bottom:3px solid var(--gold);text-align:center;color:var(--gold2);padding:0 6px;font-weight:800}
+.wordbox{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;border:2px dashed rgba(227,179,65,.4);border-radius:16px;margin-bottom:14px;direction:ltr}
+.wordbox span{padding:6px 14px;border-radius:10px;background:rgba(255,255,255,.07);font-weight:800;font-size:17px;cursor:pointer;transition:.15s}
+.wordbox span:hover{background:rgba(227,179,65,.2)}
+.wbtitle{font-size:12px;color:var(--muted);text-align:center;margin-bottom:6px}
+.answer{width:100%;padding:16px 18px;border-radius:16px;border:2px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:var(--txt);font-size:22px;font-weight:800;text-align:center;outline:none;font-family:'Nunito';direction:ltr;transition:.2s}
+.answer:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(227,179,65,.18)}
+.answer.ok{border-color:var(--ok);background:var(--okbg)}
+.answer.bad{border-color:var(--bad);background:var(--badbg)}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+@media(max-width:520px){.opts.two{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:12px;padding:15px 16px;border-radius:16px;border:2px solid rgba(255,255,255,.1);background:rgba(255,255,255,.045);font-size:18px;font-weight:700;text-align:right;transition:.15s;width:100%}
+.opt .k{width:30px;height:30px;flex:none;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.08);font-family:'Nunito';font-size:14px}
+.opt:hover:not([disabled]){border-color:rgba(227,179,65,.6);background:rgba(227,179,65,.08)}
+.opt.en{text-align:left;direction:ltr}
+.opt.sent{font-size:16.5px;font-weight:600;line-height:1.5}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok .k{background:var(--ok);color:#002914}
+.opt.bad{border-color:var(--bad);background:var(--badbg);animation:shake .35s}
+.opt.bad .k{background:var(--bad);color:#3a0008}
+.opt[disabled]{cursor:default}
+.opt.dim{opacity:.5}
+.qactions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.qactions .btn{flex:1}
+.fb{margin-top:16px;padding:16px;border-radius:18px;display:none;animation:in .3s}
+.fb.on{display:block}
+.fb.ok{background:var(--okbg);border:1px solid rgba(47,208,138,.4)}
+.fb.bad{background:var(--badbg);border:1px solid rgba(255,107,122,.4)}
+.fb h4{font-size:18px;margin-bottom:6px}
+.fb .wc{margin-top:8px;padding:12px;border-radius:12px;background:rgba(0,0,0,.2);font-size:15px}
+.fb .wc .en{font-weight:800;color:var(--goldpale)}
+.fb .note{margin-top:8px;font-size:14.5px;color:var(--goldpale)}
+.hint{margin-top:10px;font-size:15px;color:var(--gold2);min-height:20px;text-align:center}
+.streak{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-120px);padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#231800;font-weight:900;box-shadow:0 10px 30px rgba(227,179,65,.5);transition:transform .4s cubic-bezier(.2,1.4,.4,1);z-index:50}
+.streak.on{transform:translateX(-50%) translateY(0)}
+
+/* summary */
+.ring{width:190px;height:190px;margin:6px auto 10px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .pct b{font-size:46px;font-family:'Nunito';font-weight:900;display:block;line-height:1}
+.ring .pct span{font-size:13px;color:var(--muted)}
+.stars{font-size:34px;text-align:center;letter-spacing:6px;margin-bottom:6px}
+.typerow{display:flex;align-items:center;gap:10px;margin:9px 0}
+.typerow .nm{width:150px;font-size:14px;font-weight:600}
+.typerow .tb{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.typerow .tb i{display:block;height:100%;border-radius:99px}
+.typerow .vv{width:64px;text-align:left;font-family:'Nunito';font-weight:800;font-size:14px}
+.mist{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:8px;font-size:14.5px}
+.mist .w{font-weight:800;color:var(--goldpale)}
+.mist .g{color:var(--bad);text-decoration:line-through;margin-inline-end:6px}
+.mist .c{color:var(--ok);font-weight:700}
+.saved{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--muted);margin-top:10px}
+
+/* history */
+.hrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:13px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:8px;cursor:pointer;transition:.15s;text-align:right;width:100%}
+.hrow:hover{background:rgba(255,255,255,.08)}
+.score{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-family:'Nunito';font-weight:900;font-size:18px}
+.s-hi{background:rgba(47,208,138,.18);color:#7ff0bd}
+.s-md{background:rgba(227,179,65,.18);color:var(--gold2)}
+.s-lo{background:rgba(255,107,122,.18);color:#ffadb6}
+.hrow .d{font-weight:700}
+.hrow .m{font-size:13px;color:var(--muted)}
+.hdet{display:none;padding:4px 4px 14px}
+.hdet.on{display:block}
+.chart{width:100%;height:190px}
+.weak{display:flex;flex-wrap:wrap;gap:8px}
+.weak span{padding:7px 12px;border-radius:12px;background:rgba(255,107,122,.12);border:1px solid rgba(255,107,122,.3);font-weight:700;font-size:14px}
+.weak span i{font-style:normal;color:var(--muted);font-weight:400;margin-inline-start:4px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.empty{text-align:center;color:var(--muted);padding:26px}
+
+/* flashcards */
+.flip{perspective:1200px;height:330px;margin:10px 0 14px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,1.2,.4,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;border:1px solid rgba(227,179,65,.35);box-shadow:var(--shadow)}
+.front{background:linear-gradient(145deg,#1d3672,#0f1f4a)}
+.back{background:linear-gradient(145deg,#2a2160,#141038);transform:rotateY(180deg)}
+.front .w{font-size:44px;font-weight:900;color:var(--goldpale)}
+.front .p{color:var(--muted);margin-top:6px}
+.back .he{font-size:28px;font-weight:900;color:var(--gold2)}
+.back .ar{font-size:20px;color:#cfd8ff;margin-top:4px;font-family:Tahoma,Arial,sans-serif}
+.back .df{margin-top:12px;font-size:16px;color:#e4e8ff}
+.back .ex{margin-top:12px;font-size:15px;color:var(--muted);font-style:italic}
+.fnav{display:flex;gap:10px;align-items:center}
+.fnav .pos{flex:1;text-align:center;font-family:'Nunito';font-weight:800;color:var(--muted)}
+.listw{display:grid;gap:8px;margin-top:16px}
+.lw{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.lw .n{font-family:'Nunito';color:var(--muted);font-weight:800}
+.lw .en b{color:var(--goldpale);font-size:16px}
+.lw .en span{color:#d7ddf5;font-size:14px}
+.lw .he2{font-size:14px;color:var(--gold2);font-weight:700}
+
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:14px;background:#08112a;border:1px solid var(--line);box-shadow:var(--shadow);font-size:14px;z-index:70;display:none}
+.toast.on{display:block;animation:in .3s}
+.parentbadge{background:rgba(182,155,255,.16);color:#d9ccff;border-color:rgba(182,155,255,.35)}
+.foot{text-align:center;color:rgba(159,176,214,.55);font-size:12px;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- LOGIN -->
+<section class="screen on" id="s-login">
+  <div class="login">
+    <div class="medal">🏃‍♀️</div>
+    <div>
+      <div class="h1">מרתון מילים</div>
+      <div class="sub en" style="margin-top:4px">Vocabulary Marathon · Grade 7</div>
+    </div>
+    <div class="sub">הקלידי את קוד הכניסה</div>
+    <div class="pins" id="pins"><span></span><span></span><span></span><span></span></div>
+    <div class="pad" id="pad"></div>
+    <div class="err" id="loginErr"></div>
+  </div>
+</section>
+
+<!-- HOME -->
+<section class="screen" id="s-home">
+  <div class="top">
+    <div class="brand"><div class="logo">V</div><div>מרתון מילים<small class="en">A Wrinkle in Time · Ch. 1–4</small></div></div>
+    <div style="display:flex;gap:8px;align-items:center"><span class="pill" id="dbPill"><span class="dot"></span><span>מתחבר…</span></span><button class="iconbtn" onclick="App.logout()" title="יציאה">⎋</button></div>
+  </div>
+  <div class="card hero">
+    <div class="h1" id="helloTitle">היי איה 👋</div>
+    <div class="sub" id="helloSub" style="margin-top:6px">20 מילים, 5 סוגי שאלות, וכל מרתון שונה מהקודם.</div>
+    <div id="countdown"></div>
+  </div>
+  <div class="grid3" style="margin-top:12px" id="homeStats"></div>
+  <div class="tiles" id="homeTiles"></div>
+  <div class="foot">כל מרתון נשמר אוטומטית, ואבא רואה את התוצאות.</div>
+</section>
+
+<!-- SETUP -->
+<section class="screen" id="s-setup">
+  <div class="top">
+    <button class="iconbtn" onclick="App.go('home')">→</button>
+    <div class="h2" style="margin:0">מרתון חדש</div>
+    <span style="width:40px"></span>
+  </div>
+  <div class="card">
+    <div class="label" style="margin-top:0">סט המילים</div>
+    <div id="setList"></div>
+    <div class="label">כמה מילים לתרגל? <span class="sub" id="wordsHint"></span></div>
+    <div class="chips" id="nChips"></div>
+    <div class="label">סוגי השאלות <button class="pill" onclick="App.toggleAllTypes()">הכול / כלום</button></div>
+    <div class="types" id="typeList"></div>
+    <div class="summaryline">
+      <div><div class="sub">במרתון הזה</div><b id="qTotal">0</b> <span class="sub">שאלות</span></div>
+      <button class="btn primary" id="startBtn" onclick="App.start()">🏁 יוצאים לדרך</button>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="screen" id="s-quiz">
+  <div class="qtop">
+    <button class="iconbtn" onclick="App.quitQuiz()" title="יציאה">✕</button>
+    <div class="bar"><i id="qBar"></i></div>
+    <span class="pill en" id="qNum">1/10</span>
+  </div>
+  <div class="qmeta">
+    <span class="badge" id="qBadge"></span>
+    <div class="mini"><span class="pill" id="qTime">⏱ 0:00</span><span class="pill" id="qScore">✓ 0</span></div>
+  </div>
+  <div class="card qcard" id="qCard"></div>
+</section>
+
+<!-- SUMMARY -->
+<section class="screen" id="s-sum">
+  <div class="card" style="text-align:center">
+    <div class="h2" id="sumTitle">כל הכבוד!</div>
+    <div class="stars" id="sumStars"></div>
+    <div class="ring" id="sumRing"></div>
+    <div class="grid3" id="sumStats"></div>
+    <div class="saved" id="sumSaved"></div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div class="h2">לפי סוג שאלה</div>
+    <div id="sumTypes"></div>
+  </div>
+  <div class="card" style="margin-top:12px" id="sumMistakesCard">
+    <div class="h2">מה כדאי לחזור עליו</div>
+    <div id="sumMistakes"></div>
+  </div>
+  <div class="qactions">
+    <button class="btn primary" id="retryBtn" onclick="App.retryMistakes()">🔁 לתרגל שוב את הטעויות</button>
+    <button class="btn ghost" onclick="App.go('setup')">מרתון חדש</button>
+    <button class="btn ghost" onclick="App.go('home')">לדף הבית</button>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="screen" id="s-hist">
+  <div class="top">
+    <button class="iconbtn" onclick="App.go('home')">→</button>
+    <div class="h2" style="margin:0" id="histTitle">ההיסטוריה שלי</div>
+    <button class="iconbtn" onclick="App.loadHistory(true)" title="רענון">⟳</button>
+  </div>
+  <div class="grid3" id="histStats"></div>
+  <div class="card" style="margin-top:12px">
+    <div class="h2">הציונים לאורך הזמן</div>
+    <div id="histChart"></div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div class="h2">המילים שהכי מבלבלות</div>
+    <div id="histWeak"></div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div class="h2">כל המרתונים</div>
+    <div id="histList"></div>
+  </div>
+</section>
+
+<!-- FLASHCARDS -->
+<section class="screen" id="s-cards">
+  <div class="top">
+    <button class="iconbtn" onclick="App.go('home')">→</button>
+    <div class="h2" style="margin:0">כרטיסיות לימוד</div>
+    <button class="iconbtn" onclick="Cards.shuffle()" title="ערבוב">🔀</button>
+  </div>
+  <div class="flip" id="flip" onclick="this.classList.toggle('on')">
+    <div class="in">
+      <div class="face front"><div class="w en" id="fcW"></div><div class="p en" id="fcP"></div><div class="sub" style="margin-top:20px">לחצי כדי להפוך</div></div>
+      <div class="face back"><div class="he" id="fcHe"></div><div class="ar" id="fcAr" dir="rtl"></div><div class="df en" id="fcDf"></div><div class="ex en" id="fcEx"></div></div>
+    </div>
+  </div>
+  <div class="fnav">
+    <button class="btn ghost" onclick="Cards.move(-1)">→ הקודם</button>
+    <div class="pos" id="fcPos"></div>
+    <button class="btn ghost" onclick="Cards.move(1)">הבא ←</button>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="h2">כל 20 המילים</div>
+    <div class="listw" id="wordList"></div>
+  </div>
+</section>
+
+</div>
+<div class="streak" id="streak"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   DATA · Vocabulary Word List (Grade 7 Etgar, A Wrinkle in Time ch. 1–4)
+   Definitions are copied from the teacher's list.
+   ========================================================= */
+var SETS = [{
+  id:'wrinkle-1-4',
+  title:'A Wrinkle in Time',
+  sub:'Chapters 1–4 · 20 words',
+  words:[
+  {id:'delinquent',w:'delinquent',show:'Delinquent',pos:'n.',
+   def:'a teenager who commits illegal or socially unacceptable acts',
+   he:'נער עבריין, עבריין צעיר',ar:'حَدَثٌ جانِح',
+   fill:[{s:'The police caught the young ___ spraying paint on the school wall.',a:['delinquent']},
+         {s:'The neighbors complained that a group of ___ broke the windows of the old bus stop.',a:['delinquents'],n:'"a group of" → רבים: מוסיפים ‎-s'},
+         {s:'Before he changed his ways, Tom was a ___ who skipped school and stole from shops.',a:['delinquent']}],
+   use:{ok:'The teenage delinquent was sent to court for stealing a car.',
+        bad:['The delinquent kitten slept quietly in its soft basket all day.','She gave a delinquent speech that made everyone calm and happy.','We ate a delinquent breakfast of eggs and toast.']}},
+  {id:'serenity',w:'serenity',show:'Serenity',pos:'n.',
+   def:'state of being calm and peaceful',
+   he:'שלווה, רוגע',ar:'سَكينة، صَفاء',
+   fill:[{s:'After the noisy city, the ___ of the quiet lake was wonderful.',a:['serenity']},
+         {s:'She closed her eyes and felt complete ___ as she listened to the soft rain.',a:['serenity']},
+         {s:'Even during the storm, the old monk\'s face showed deep ___.',a:['serenity']}],
+   use:{ok:'The garden was full of serenity, with only the sound of birds singing in the trees.',
+        bad:['The serenity crowd shouted and pushed at the gate.','He serenity ran to catch the bus.','The concert was full of serenity because the drums were so loud.']}},
+  {id:'preliminary',w:'preliminary',show:'Preliminary',pos:'adj.',
+   def:'coming before a more important event, action, or main part\u2014often serving as an introduction, early stage, or preparation.',
+   he:'מקדים, ראשוני (לפני העיקר)',ar:'تَمهيدِيّ، أَوَّلِيّ',
+   fill:[{s:'Before the final match, each team had to play three ___ games.',a:['preliminary']},
+         {s:'The doctor did a few ___ tests before the big operation.',a:['preliminary']},
+         {s:'These are only ___ results; the full report will come out next month.',a:['preliminary']}],
+   use:{ok:'The preliminary round decides which runners will go on to the final race.',
+        bad:['She felt preliminary and fell asleep on the sofa.','The preliminary dog barked loudly at the mailman.','He preliminary the window because it was hot.']}},
+  {id:'succession',w:'succession',show:'Succession',pos:'n.',
+   def:'a row of/ series of things that follow one another',
+   he:'רצף, שורה של דברים בזה אחר זה',ar:'تَتابُع، سِلسِلة',
+   fill:[{s:'Our team won five games in ___, one after the other.',a:['succession']},
+         {s:'A ___ of strong storms hit the coast last winter.',a:['succession']},
+         {s:'She heard a quick ___ of knocks on the door: knock, knock, knock!',a:['succession']}],
+   use:{ok:'A succession of trucks drove past our house, one after another, all night long.',
+        bad:['He spoke with succession because he was very angry.','The succession puppy wagged its little tail.','She succession closed the door behind her.']}},
+  {id:'probe',w:'probe',show:'To probe',pos:'v.',
+   def:'to try to discover information that other people do not want you to know, by asking questions carefully and not directly',
+   he:'לחקור, לגשש, לנסות לברר בזהירות',ar:'يَتَحَرّى، يَسْتَقْصي',
+   fill:[{s:'The reporter kept ___ the mayor with careful questions about the missing money.',a:['probing'],n:'אחרי kept → צורת ‎-ing'},
+         {s:'Last night, the detective ___ the suspect about where he had been, but he said nothing.',a:['probed'],n:'Last night → עבר: מוסיפים ‎-d'},
+         {s:'My mom always tries to ___ into my secrets when I come home late.',a:['probe'],n:'אחרי to → צורת הבסיס'}],
+   use:{ok:'The journalist probed the actor about his secret plans, asking one gentle question after another.',
+        bad:['The baby probed loudly all night long.','We probed a delicious chocolate cake for dessert.','The old house was so probed that it fell down.']}},
+  {id:'prodigious',w:'prodigious',show:'Prodigious',pos:'adj.',
+   def:'astounding, great in ability or strength',
+   he:'מדהים, עצום, יוצא דופן (בכישרון או בכוח)',ar:'مُذهِل، هائِل',
+   fill:[{s:'Mozart had a ___ talent for music when he was only five years old.',a:['prodigious']},
+         {s:'The weightlifter showed ___ strength when he lifted 200 kilograms.',a:['prodigious']},
+         {s:'The hungry elephant ate a ___ amount of food every single day.',a:['prodigious']}],
+   use:{ok:'The young chess player had a prodigious memory and could remember every game she ever played.',
+        bad:['The prodigious ant was too weak to carry even a crumb.','She prodigious walked to school in the rain.','He felt prodigious and refused to smile at anyone.']}},
+  {id:'indignantly',w:'indignantly',show:'Indignantly',pos:'adv.',
+   def:'to act, speak, or react with anger, annoyance, or a sense of injury because something feels unfair',
+   he:'בהתמרמרות, בכעס (כי משהו לא הוגן)',ar:'بِسُخْط، بِاسْتِياء',
+   fill:[{s:'"I didn\'t break the vase!" Sam shouted ___ when his mother blamed him.',a:['indignantly']},
+         {s:'The players complained ___ when the referee gave the other team an unfair goal.',a:['indignantly']},
+         {s:'"That\'s so unfair!" she said ___, crossing her arms in anger.',a:['indignantly']}],
+   use:{ok:'When the teacher accused him of cheating, Ben indignantly replied that he had studied for hours.',
+        bad:['She smiled indignantly as she happily opened her birthday gifts.','The indignantly house at the end of the road was very old.','He indignantly ate his sandwich and then took a nap.']}},
+  {id:'peculiar',w:'peculiar',show:'Peculiar',pos:'adj.',
+   def:'strange or unusual',
+   he:'מוזר, משונה',ar:'غَريب، غَيرُ مَألوف',
+   fill:[{s:'There was a ___ smell coming from the fridge, like old socks and oranges.',a:['peculiar']},
+         {s:'My cat has a ___ habit of sleeping inside the bathtub.',a:['peculiar']},
+         {s:'It was ___ that our dog didn\'t bark at all when the stranger came in.',a:['peculiar']}],
+   use:{ok:'Our new neighbor wears a peculiar hat shaped like a fish.',
+        bad:['Peculiar is my favorite subject at school.','He peculiar ran to the store to buy milk.','It was a completely normal, peculiar day with nothing strange at all.']}},
+  {id:'intention',w:'intention',show:'Intention',pos:'n.',
+   def:'what you intend to do',
+   he:'כוונה',ar:'نِيّة، قَصْد',
+   fill:[{s:'It was never my ___ to hurt your feelings.',a:['intention']},
+         {s:'She announced her ___ to run for class president.',a:['intention']},
+         {s:'They had good ___, but their plan went completely wrong.',a:['intentions','intention'],n:'"good intentions" נאמר בדרך כלל ברבים'}],
+   use:{ok:'My intention is to finish all my homework before dinner.',
+        bad:['The intention barked at the cat in the yard.','She intention the door quietly.','He ate a big intention for lunch.']}},
+  {id:'intone',w:'intone',show:'Intone',pos:'v.',
+   def:'to speak or recite something slowly and seriously',
+   he:'לדקלם / להגות באיטיות וברצינות',ar:'يُرَتِّل، يُلْقي بِبُطءٍ وَجِدِّيّة',
+   fill:[{s:'Long ago, at the temple, the priest ___ the ancient prayer in a deep, slow voice.',a:['intoned'],n:'Long ago → עבר: מוסיפים ‎-d'},
+         {s:'At the end of the ceremony, the judge began to ___ the names of the winners, one by one.',a:['intone'],n:'אחרי began to → צורת הבסיס'},
+         {s:'The children were ___ the poem together, slowly and seriously.',a:['intoning'],n:'אחרי were → צורת ‎-ing (מורידים את ה-e)'}],
+   use:{ok:'The old man intoned the words of the poem slowly, as if every word were important.',
+        bad:['She intoned quickly and giggled all the way through the silly joke.','The intoned house had a bright red roof.','He intoned his sandwich in two big bites.']}},
+  {id:'cunning',w:'cunning',show:'Cunning',pos:'adj.',
+   def:'clever and skillful',
+   he:'ערמומי, פיקח ומתוחכם',ar:'ماكِر، بارِع',
+   fill:[{s:'The ___ fox tricked the crow into dropping its piece of cheese.',a:['cunning']},
+         {s:'The thief came up with a ___ plan to sneak past the guards.',a:['cunning']},
+         {s:'She used a ___ trick to win the game without breaking any rules.',a:['cunning']}],
+   use:{ok:'The cunning cat waited quietly behind the door until the mouse came out.',
+        bad:['He was so cunning that he couldn\'t solve even the easiest puzzle.','She cunning to school every morning by bus.','The cunning is in the kitchen drawer.']}},
+  {id:'frivol',w:'frivol',show:'Frivoling (to frivol)',pos:'v.',
+   def:'verb frivol, which means to behave in a frivolous, casual, or non-serious manner',
+   he:'להשתעשע, להתבטל, להתנהג בקלות דעת',ar:'يَعْبَث، يَلْهو بِلا جِدِّيّة',
+   fill:[{s:'Stop ___ around and start studying for your test!',a:['frivoling','frivolling'],n:'אחרי Stop → צורת ‎-ing'},
+         {s:'Yesterday, instead of cleaning his room, Max ___ the whole afternoon away playing silly games.',a:['frivoled','frivolled'],n:'Yesterday → עבר: מוסיפים ‎-ed'},
+         {s:'We don\'t have time to ___; the bus leaves in five minutes!',a:['frivol'],n:'אחרי to → צורת הבסיס'}],
+   use:{ok:'Instead of preparing for the exam, the boys were frivoling in the park all afternoon.',
+        bad:['The surgeon was frivoling as she carefully saved the patient\'s life.','The frivoling mountain was tall and rocky.','She frivoled her math test with total seriousness.']}},
+  {id:'sulk',w:'sulk',show:'Sulk',pos:'v.',
+   def:'to be silent and refuse to smile or be pleasant to people because you are angry about something that they have done.',
+   he:'לשתוק בכעס, להיות "ברוגז"',ar:'يَعْبِس، يَحْرَد غاضِبًا',
+   fill:[{s:'Sarah ___ in the corner because her brother took the TV remote out of her hand.',a:['sulked'],n:'סיפור בעבר → מוסיפים ‎-ed (בדיוק כמו בדוגמה של המורה)'},
+         {s:'Stop ___ and come eat dinner with the rest of the family!',a:['sulking'],n:'אחרי Stop → צורת ‎-ing'},
+         {s:'When he loses a game, my little brother likes to ___ in his room for an hour.',a:['sulk'],n:'אחרי to → צורת הבסיס'}],
+   use:{ok:'After his mom said no to a new phone, Adam sulked in his room and wouldn\'t talk to anyone.',
+        bad:['She sulked happily, laughing and joking with all her friends.','We sulked a big pizza for dinner.','The sulk was bright and sunny all day.']}},
+  {id:'warily',w:'warily',show:'Warily',pos:'adv.',
+   def:'in a way that is wary. Not completely trusting or certain.',
+   he:'בזהירות, בחשדנות',ar:'بِحَذَر، بِتَوَجُّس',
+   fill:[{s:'The cat looked ___ at the stranger before slowly coming closer.',a:['warily']},
+         {s:'The hikers stepped ___ onto the old wooden bridge, not sure it would hold them.',a:['warily']},
+         {s:'She opened the strange package ___, afraid of what might be inside.',a:['warily']}],
+   use:{ok:'The deer watched us warily, ready to run away at any moment.',
+        bad:['She trusted him completely and warily told him all her secrets.','He warily jumped into the cold pool without thinking twice.','The warily is on the kitchen table.']}},
+  {id:'belligerent',w:'belligerent',show:'Belligerent',pos:'adj.',
+   def:'wishing to fight or argue',
+   he:'תוקפני, שש לריב',ar:'عُدْوانِيّ، مُحِبٌّ لِلشِّجار',
+   fill:[{s:'The ___ boy pushed everyone in line and shouted that he wanted to fight.',a:['belligerent']},
+         {s:'After losing the game, the angry coach became ___ and started a fight with the referee.',a:['belligerent']},
+         {s:'The ___ dog growled and tried to attack every person who walked by.',a:['belligerent']}],
+   use:{ok:'The belligerent customer yelled at the waiter and wanted to argue about everything.',
+        bad:['The belligerent baby smiled sweetly and fell asleep peacefully.','She belligerent the cake into eight slices.','We spent a belligerent, calm afternoon by the lake.']}},
+  {id:'antagonistic',w:'antagonistic',show:'Antagonistic',pos:'adj.',
+   def:'actively opposing or showing unfriendliness towards something or someone',
+   he:'עוין, מתנגד',ar:'مُعادٍ، مُناهِض',
+   fill:[{s:'The two neighbors were ___ toward each other and never even said hello.',a:['antagonistic']},
+         {s:'Many villagers were ___ to the plan to build a factory near the river.',a:['antagonistic']},
+         {s:'The old cat was ___ toward the new puppy, hissing every time it came near.',a:['antagonistic']}],
+   use:{ok:'The two rival teams were antagonistic toward each other and refused to shake hands.',
+        bad:['My best friend is so antagonistic; she always helps and supports me.','He antagonistic the ball into the net.','An antagonistic is a kind of tropical fruit.']}},
+  {id:'inadvertently',w:'inadvertently',show:'Inadvertently',pos:'adv.',
+   def:'in a way that is not intentional',
+   he:'בלי כוונה, בטעות',ar:'دونَ قَصْد، عَنْ غَيرِ قَصْد',
+   fill:[{s:'I ___ sent the message to my teacher instead of my friend.',a:['inadvertently']},
+         {s:'In the dark, he ___ stepped on the cat\'s tail.',a:['inadvertently']},
+         {s:'She ___ deleted her homework when she clicked the wrong button.',a:['inadvertently']}],
+   use:{ok:'Dan inadvertently locked his keys inside the car.',
+        bad:['She inadvertently planned the surprise party for three whole weeks.','After thinking about it very carefully, he inadvertently chose to join the team.','The inadvertently garden was full of flowers.']}},
+  {id:'dilapidated',w:'dilapidated',show:'Dilapidated',pos:'adj.',
+   def:'falling apart',
+   he:'רעוע, מתפרק, מט ליפול',ar:'مُتَهالِك، مُتَداعٍ',
+   fill:[{s:'The ___ old barn had a broken roof and walls full of holes.',a:['dilapidated']},
+         {s:'Nobody wanted to live in the ___ house at the end of the street.',a:['dilapidated']},
+         {s:'They drove a ___ car that made strange noises and lost pieces on the road.',a:['dilapidated']}],
+   use:{ok:'The dilapidated bridge was closed because it was falling apart.',
+        bad:['The brand-new, dilapidated school opened yesterday with shiny floors.','She dilapidated her friend on the phone.','Dilapidated is my favorite color.']}},
+  {id:'sinister',w:'sinister',show:'Sinister',pos:'adj.',
+   def:'evil, menacing, or suggesting that something bad or harmful might happen',
+   he:'מאיים, מרושע, מבשר רעות',ar:'شِرّير، مَشْؤوم',
+   fill:[{s:'The villain gave a ___ laugh as he locked the prisoners in the dungeon.',a:['sinister']},
+         {s:'Dark clouds gathered over the castle, giving it a ___, frightening look.',a:['sinister']},
+         {s:'The man in the black coat had a ___ smile that made everyone nervous.',a:['sinister']}],
+   use:{ok:'The sinister stranger whispered threats in a cold voice.',
+        bad:['The sinister puppy licked my face and wagged its tail happily.','She sinister the window open.','We had a sinister, cheerful picnic in the sunshine.']}},
+  {id:'raucous',w:'raucous',show:'Raucous',pos:'adj.',
+   def:'loud and unpleasant',
+   he:'רעשני וצורם',ar:'صاخِب، مُزْعِج',
+   fill:[{s:'The ___ crowd shouted and screamed during the whole game.',a:['raucous']},
+         {s:'We couldn\'t sleep because of the ___ music from the party next door.',a:['raucous']},
+         {s:'The crows made a ___ noise outside my window at five in the morning.',a:['raucous']}],
+   use:{ok:'The raucous party kept the whole street awake until midnight.',
+        bad:['The library was raucous, so quiet you could hear a pin drop.','He raucous the letter to his grandmother.','She spoke in a soft, raucous whisper.']}}
+  ]
+}];
+/* words that are too close in meaning to be used as each other's wrong answers */
+var CONFLICT = {belligerent:['antagonistic','raucous'],antagonistic:['belligerent'],raucous:['belligerent'],
+  peculiar:['sinister'],sinister:['peculiar'],cunning:['prodigious'],prodigious:['cunning'],
+  warily:['inadvertently'],inadvertently:['warily'],sulk:['frivol'],frivol:['sulk']};
+
+var TYPES = [
+  {id:'fill',name:'הכניסי למשפט',desc:'משפט עם חסר ותיבת מילים. כותבים בצורה הנכונה (‎-ed, ‎-ing, ‎-s)',ic:'✍️',cls:'t-fill'},
+  {id:'en',name:'תרגמי לאנגלית',desc:'מופיעה מילה בעברית, בוחרים את המילה באנגלית',ic:'🇬🇧',cls:'t-en'},
+  {id:'he',name:'תרגמי לעברית',desc:'מופיעה מילה באנגלית, בוחרים את הפירוש בעברית',ic:'🇮🇱',cls:'t-he'},
+  {id:'def',name:'הגדרה ← מילה',desc:'ההגדרה מהדף של המורה, בוחרים את המילה המתאימה',ic:'🧩',cls:'t-def'},
+  {id:'use',name:'המשפט הנכון',desc:'בוחרים את המשפט שבו המילה משמשת נכון',ic:'🎯',cls:'t-use'}
+];
+var TEST_DATE = new Date(2026,11,21);
+var USERS = {'2801':{id:'ayah',name:'איה',role:'student'},'2608':{id:'abed',name:'אבא',role:'parent'}};
+
+/* =========================================================
+   STORAGE · Firebase (shared, same project as The Daily Challenge) + local fallback
+   ========================================================= */
+var FB_CFG = {apiKey:"AIzaSyBzCzkU1W3nRtDFyx0zeHwevrCHFv_J0gI",authDomain:"daily-challenge-a3969.firebaseapp.com",projectId:"daily-challenge-a3969",storageBucket:"daily-challenge-a3969.firebasestorage.app",messagingSenderId:"525512020115",appId:"1:525512020115:web:3b5179c801180c199ffd66"};
+var COL = 'vocab_marathons';
+var LS_KEY = 'vm_results_v1';
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var DB = {
+  mode:'loading', fs:null, ready:null,
+  loadScript:function(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})},
+  init:function(){
+    var self=this;
+    if(self.ready) return self.ready;
+    var base='https://www.gstatic.com/firebasejs/10.12.2/';
+    var work = self.loadScript(base+'firebase-app-compat.js')
+      .then(function(){return Promise.all([self.loadScript(base+'firebase-auth-compat.js'),self.loadScript(base+'firebase-firestore-compat.js')])})
+      .then(function(){
+        var app = firebase.apps.filter(function(a){return a.name==='vocab'})[0] || firebase.initializeApp(FB_CFG,'vocab');
+        self.fs = app.firestore();
+        return app.auth().signInAnonymously();
+      })
+      .then(function(){self.mode='cloud';return self.flush()})
+      .catch(function(e){console.warn('Firebase unavailable, saving on this device',e);self.mode='local'});
+    var timeout = new Promise(function(res){setTimeout(function(){if(self.mode==='loading'){self.mode='local'}res()},9000)});
+    self.ready = Promise.race([work,timeout]).then(function(){UI.dbPill();return self.mode});
+    return self.ready;
+  },
+  local:function(){return lsGet(LS_KEY,[])},
+  flush:function(){
+    var self=this, list=self.local(), pend=list.filter(function(r){return r.pending});
+    return Promise.all(pend.map(function(r){var c=Object.assign({},r);delete c.pending;
+      return self.fs.collection(COL).doc(r.id).set(c).then(function(){r.pending=false})}))
+      .then(function(){lsSet(LS_KEY,list)}).catch(function(){});
+  },
+  save:function(rec){
+    var self=this, list=self.local().filter(function(r){return r.id!==rec.id});
+    var copy=Object.assign({},rec,{pending:true}); list.push(copy); lsSet(LS_KEY,list);
+    return self.init().then(function(mode){
+      if(mode!=='cloud') return 'local';
+      return self.fs.collection(COL).doc(rec.id).set(rec).then(function(){
+        var l=self.local(); l.forEach(function(r){if(r.id===rec.id)r.pending=false}); lsSet(LS_KEY,l); return 'cloud';
+      }).catch(function(e){console.warn(e);return 'local'});
+    });
+  },
+  list:function(){
+    var self=this;
+    return self.init().then(function(mode){
+      var local=self.local();
+      if(mode!=='cloud') return local;
+      return self.fs.collection(COL).get().then(function(qs){
+        var map={}; qs.docs.forEach(function(d){var v=d.data();if(v&&v.id)map[v.id]=v});
+        local.forEach(function(r){if(!map[r.id]&&r.pending)map[r.id]=r});
+        var arr=Object.keys(map).map(function(k){return map[k]});
+        lsSet(LS_KEY,arr.map(function(r){return Object.assign({},r,{pending:!!(r.pending)})}));
+        return arr;
+      }).catch(function(){return local});
+    }).then(function(a){return a.filter(function(r){return r.who==='ayah'}).sort(function(x,y){return y.ts-x.ts})});
+  }
+};
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function sample(a,n){return shuffle(a).slice(0,n)}
+function norm(s){return String(s||'').toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/[.,!?;:"]/g,'').replace(/\s+/g,' ').trim()}
+function fmtTime(sec){var m=Math.floor(sec/60),s=sec%60;return m+':'+(s<10?'0':'')+s}
+function fmtDate(ts){var d=new Date(ts);var days=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+  return 'יום '+days[d.getDay()]+', '+d.getDate()+'.'+(d.getMonth()+1)+' · '+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes()}
+function hashPin(p){var h=5381;for(var i=0;i<p.length;i++)h=((h<<5)+h+p.charCodeAt(i))>>>0;return h}
+function wordById(id){var all=SETS[0].words;for(var i=0;i<all.length;i++)if(all[i].id===id)return all[i]}
+function scoreCls(p){return p>=85?'s-hi':p>=60?'s-md':'s-lo'}
+function typeById(id){for(var i=0;i<TYPES.length;i++)if(TYPES[i].id===id)return TYPES[i]}
+function toast(t){var el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('on')},2600)}
+function distractors(word,pool,n){
+  var bad=CONFLICT[word.id]||[];
+  return sample(pool.filter(function(x){return x.id!==word.id&&bad.indexOf(x.id)<0&&(CONFLICT[x.id]||[]).indexOf(word.id)<0}),n);
+}
+
+/* =========================================================
+   QUESTION ENGINE
+   ========================================================= */
+var Engine = {
+  build:function(words,types){
+    for(var tries=0;tries<30;tries++){var r=Engine.order(words,types);var bad=false;
+      for(var i=1;i<r.length;i++)if(r[i].word.id===r[i-1].word.id){bad=true;break}
+      if(!bad)return r}
+    return r;
+  },
+  order:function(words,types){
+    var pool=SETS[0].words, qs=[];
+    words.forEach(function(w){types.forEach(function(t){qs.push(Engine.make(w,t,pool))})});
+    qs=shuffle(qs);
+    var out=[];
+    while(qs.length){ // never the same word twice in a row (when possible)
+      var last=out.length?out[out.length-1].word.id:null, k=-1;
+      var counts={}; qs.forEach(function(x){counts[x.word.id]=(counts[x.word.id]||0)+1});
+      var maxId=null; Object.keys(counts).forEach(function(id){if(maxId===null||counts[id]>counts[maxId])maxId=id});
+      if(maxId!==last&&counts[maxId]*2>qs.length+1){for(var j=0;j<qs.length;j++)if(qs[j].word.id===maxId){k=j;break}}
+      if(k<0)for(var j2=0;j2<qs.length;j2++)if(qs[j2].word.id!==last){k=j2;break}
+      if(k<0)k=0;
+      out.push(qs.splice(k,1)[0]);
+    }
+    qs=out;
+    return qs;
+  },
+  make:function(w,t,pool){
+    var q={word:w,type:t};
+    if(t==='fill'){
+      var f=w.fill[Math.floor(Math.random()*w.fill.length)];
+      q.sentence=f.s; q.answers=f.a; q.note=f.n||'';
+      q.box=shuffle([w].concat(distractors(w,pool,3))).map(function(x){return x.w});
+    } else if(t==='en'){
+      q.options=shuffle([w].concat(distractors(w,pool,3)));
+    } else if(t==='he'){
+      q.options=shuffle([w].concat(distractors(w,pool,3)));
+    } else if(t==='def'){
+      q.options=shuffle([w].concat(distractors(w,pool,3)));
+    } else if(t==='use'){
+      q.options=shuffle([{t:w.use.ok,ok:true}].concat(w.use.bad.map(function(b){return{t:b,ok:false}})));
+    }
+    return q;
+  }
+};
+
+/* =========================================================
+   UI / APP
+   ========================================================= */
+var UI = {
+  dbPill:function(){
+    var p=$('dbPill'); if(!p) return;
+    var m=DB.mode;
+    p.innerHTML = m==='cloud' ? '<span class="dot cloud"></span><span>מסונכרן</span>' : m==='local' ? '<span class="dot local"></span><span>שמירה במכשיר</span>' : '<span class="dot"></span><span>מתחבר…</span>';
+    p.title = m==='cloud' ? 'התוצאות נשמרות בענן, ואבא רואה אותן' : m==='local' ? 'אין חיבור לענן כרגע. התוצאות נשמרות במכשיר ויעלו כשיחזור החיבור' : '';
+  }
+};
+
+var App = {
+  user:null, pin:'', setN:10, types:['fill','en','he','def','use'],
+  quiz:null, history:[], last:null,
+
+  init:function(){
+    var pad=$('pad'); [1,2,3,4,5,6,7,8,9,'⌫',0].forEach(function(k){
+      var b=document.createElement('button'); b.textContent=k; if(k===0)b.className='k0';
+      b.onclick=function(){App.key(k)}; pad.appendChild(b);
+    });
+    document.addEventListener('keydown',function(e){
+      if($('s-login').classList.contains('on')){
+        if(/^[0-9]$/.test(e.key))App.key(+e.key); else if(e.key==='Backspace')App.key('⌫');
+      } else if($('s-quiz').classList.contains('on')&&App.quiz){
+        if(e.key==='Enter'){e.preventDefault();if(App.quiz.answered)App.next();else if(App.quiz.q().type==='fill')App.checkFill();}
+        else if(!App.quiz.answered&&App.quiz.q().type!=='fill'&&/^[1-4]$/.test(e.key)){var o=document.querySelectorAll('#qCard .opt')[+e.key-1];if(o)o.click();}
+      } else if($('s-cards').classList.contains('on')){
+        if(e.key==='ArrowLeft')Cards.move(1); else if(e.key==='ArrowRight')Cards.move(-1); else if(e.key===' '){e.preventDefault();$('flip').classList.toggle('on')}
+      }
+    });
+    try{var saved=sessionStorage.getItem('vm_user');if(saved&&USERS[saved]){App.user=USERS[saved];App.enter();}}catch(e){}
+    DB.init();
+  },
+  key:function(k){
+    if(k==='⌫'){App.pin=App.pin.slice(0,-1)}
+    else if(App.pin.length<4){App.pin+=k}
+    var sp=$('pins').children; for(var i=0;i<4;i++)sp[i].classList.toggle('f',i<App.pin.length);
+    $('loginErr').textContent='';
+    if(App.pin.length===4){
+      var p=App.pin; setTimeout(function(){
+        var u=null; Object.keys(USERS).forEach(function(c){if(hashPin(c)===hashPin(p))u=c});
+        if(u){App.user=USERS[u];try{sessionStorage.setItem('vm_user',u)}catch(e){};App.enter()}
+        else{$('pins').classList.add('shake');$('loginErr').textContent='הקוד לא נכון, נסי שוב';setTimeout(function(){$('pins').classList.remove('shake')},450)}
+        App.pin=''; for(var i=0;i<4;i++)sp[i].classList.remove('f');
+      },180);
+    }
+  },
+  logout:function(){try{sessionStorage.removeItem('vm_user')}catch(e){};App.user=null;App.go('login')},
+  enter:function(){App.go('home')},
+  go:function(name){
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});
+    $('s-'+name).classList.add('on'); window.scrollTo(0,0);
+    if(name==='home')App.renderHome();
+    if(name==='setup')App.renderSetup();
+    if(name==='hist')App.loadHistory();
+    if(name==='cards')Cards.init();
+    if(name!=='quiz'&&App.quiz&&App.quiz.timer){clearInterval(App.quiz.timer)}
+  },
+
+  /* ---------- HOME ---------- */
+  renderHome:function(){
+    UI.dbPill();
+    var parent=App.user.role==='parent';
+    $('helloTitle').innerHTML = parent ? 'שלום אבא 👋' : 'היי איה 👋';
+    $('helloSub').textContent = parent ? 'כאן רואים את כל המרתונים של איה, את הציונים ואת המילים שעוד מבלבלות אותה.' : '20 מילים, 5 סוגי שאלות, וכל מרתון שונה מהקודם.';
+    var today=new Date(); today.setHours(0,0,0,0);
+    var days=Math.round((TEST_DATE-today)/86400000);
+    $('countdown').innerHTML = days>1 ? '<div class="count">📅 עוד <b>'+days+'</b> ימים למבחן (21.12)</div>' : days===1 ? '<div class="count">📅 המבחן <b>מחר</b>! עוד מרתון אחד?</div>' : days===0 ? '<div class="count">🍀 בהצלחה במבחן היום!</div>' : '';
+    var tiles='';
+    if(parent){
+      tiles+='<button class="tile big" onclick="App.go(\'hist\')"><div class="ic">📊</div><b>התוצאות של איה</b><span>כל המרתונים, הציונים, הזמנים והטעויות</span></button>';
+      tiles+='<button class="tile" onclick="App.go(\'setup\')"><div class="ic">🧪</div><b>לנסות מרתון</b><span>מרתון ניסיון. לא נשמר בתוצאות של איה</span></button>';
+      tiles+='<button class="tile" onclick="App.go(\'cards\')"><div class="ic">🗂️</div><b>רשימת המילים</b><span>20 המילים עם תרגום והגדרה</span></button>';
+    } else {
+      tiles+='<button class="tile big" onclick="App.go(\'setup\')"><div class="ic">🏁</div><b>מרתון חדש</b><span>בוחרים כמה מילים וסוגי שאלות, והשאלות מתערבבות כל פעם מחדש</span></button>';
+      tiles+='<button class="tile" id="weakTile" onclick="App.weakMarathon()" style="display:none"><div class="ic">💪</div><b>מרתון המילים החלשות</b><span id="weakTileSub">המילים שהכי טעית בהן</span></button>';
+      tiles+='<button class="tile" onclick="App.go(\'cards\')"><div class="ic">🗂️</div><b>כרטיסיות לימוד</b><span>לחזור על המילים לפני מרתון</span></button>';
+      tiles+='<button class="tile" onclick="App.go(\'hist\')"><div class="ic">📈</div><b>ההיסטוריה שלי</b><span>כל המרתונים והציונים שלך</span></button>';
+    }
+    $('homeTiles').innerHTML=tiles;
+    $('homeStats').innerHTML='<div class="stat"><div class="v">…</div><div class="l">מרתונים</div></div><div class="stat"><div class="v">…</div><div class="l">ממוצע</div></div><div class="stat"><div class="v">…</div><div class="l">הציון הכי גבוה</div></div>';
+    DB.list().then(function(h){App.history=h;App.homeStats(h)});
+  },
+  homeStats:function(h){
+    var n=h.length, avg=n?Math.round(h.reduce(function(s,r){return s+r.pct},0)/n):0, best=n?Math.max.apply(null,h.map(function(r){return r.pct})):0;
+    $('homeStats').innerHTML='<div class="stat"><div class="v">'+n+'</div><div class="l">מרתונים</div></div><div class="stat"><div class="v">'+(n?avg+'%':'–')+'</div><div class="l">ממוצע</div></div><div class="stat"><div class="v">'+(n?best+'%':'–')+'</div><div class="l">הציון הכי גבוה</div></div>';
+    var weak=App.weakWords(h);
+    var wt=$('weakTile'); if(wt&&weak.length>=3){wt.style.display='';$('weakTileSub').textContent=weak.slice(0,3).map(function(x){return x.w.w}).join(', ')+'…'}
+    UI.dbPill();
+  },
+  weakWords:function(h){
+    var cnt={};
+    h.forEach(function(r){(r.mistakes||[]).forEach(function(m){cnt[m.w]=(cnt[m.w]||0)+1})});
+    return Object.keys(cnt).map(function(k){return{w:wordById(k),n:cnt[k]}}).filter(function(x){return x.w}).sort(function(a,b){return b.n-a.n});
+  },
+  weakMarathon:function(){
+    var weak=App.weakWords(App.history).slice(0,8).map(function(x){return x.w});
+    App.launch(weak,App.types.length?App.types:['fill','en','he','def','use'],'weak');
+  },
+
+  /* ---------- SETUP ---------- */
+  renderSetup:function(){
+    var s=SETS[0];
+    $('setList').innerHTML='<div class="setcard"><div class="book">📕</div><div><b class="en" style="font-size:18px">'+s.title+'</b><div class="sub en">'+s.sub+'</div></div><span style="margin-inline-start:auto;font-size:22px">✓</span></div>';
+    var ns=[5,10,15,20];
+    $('nChips').innerHTML=ns.map(function(n){return '<button class="chip'+(n===App.setN?' on':'')+'" onclick="App.setNWords('+n+')">'+n+(n===20?' (כולן)':'')+'</button>'}).join('');
+    $('wordsHint').textContent='המילים נבחרות באקראי מתוך 20';
+    $('typeList').innerHTML=TYPES.map(function(t){var on=App.types.indexOf(t.id)>=0;
+      return '<button class="type'+(on?' on':'')+'" onclick="App.toggleType(\''+t.id+'\')"><div class="tic">'+t.ic+'</div><div><b>'+t.name+'</b><span>'+t.desc+'</span></div><div class="chk">'+(on?'✓':'')+'</div></button>'}).join('');
+    var total=App.setN*App.types.length;
+    $('qTotal').textContent=total;
+    $('startBtn').disabled=!total;
+  },
+  setNWords:function(n){App.setN=n;App.renderSetup()},
+  toggleType:function(id){var i=App.types.indexOf(id);if(i>=0)App.types.splice(i,1);else App.types.push(id);
+    App.types=TYPES.map(function(t){return t.id}).filter(function(x){return App.types.indexOf(x)>=0});App.renderSetup()},
+  toggleAllTypes:function(){App.types=App.types.length===TYPES.length?[]:TYPES.map(function(t){return t.id});App.renderSetup()},
+  start:function(){
+    var words=sample(SETS[0].words,App.setN);
+    App.launch(words,App.types.slice(),'normal');
+  },
+  launch:function(words,types,mode,preset){
+    var qs=preset||Engine.build(words,types);
+    App.quiz={qs:qs,i:0,correct:0,streak:0,answered:false,mode:mode,words:words.map(function(w){return w.id}),types:types,
+      t0:Date.now(),log:[],hints:0,q:function(){return this.qs[this.i]}};
+    clearInterval(App.quiz.timer);
+    App.quiz.timer=setInterval(function(){if(App.quiz)$('qTime').textContent='⏱ '+fmtTime(Math.round((Date.now()-App.quiz.t0)/1000))},1000);
+    App.go('quiz'); App.renderQ();
+  },
+  quitQuiz:function(){
+    if(App.quiz&&App.quiz.i>0&&!(App._quitAt&&Date.now()-App._quitAt<3000)){App._quitAt=Date.now();toast('לחצי שוב על ✕ כדי לצאת. התשובות עד עכשיו לא יישמרו');return}
+    App._quitAt=0;
+    clearInterval(App.quiz&&App.quiz.timer); App.quiz=null; App.go('home');
+  },
+
+  /* ---------- QUIZ ---------- */
+  renderQ:function(){
+    var Q=App.quiz, q=Q.q(), w=q.word, T=typeById(q.type), n=Q.qs.length;
+    Q.answered=false;
+    $('qBar').style.width=(Q.i/n*100)+'%';
+    $('qNum').textContent=(Q.i+1)+'/'+n;
+    $('qScore').textContent='✓ '+Q.correct;
+    $('qBadge').className='badge '+T.cls; $('qBadge').innerHTML=T.ic+' '+T.name;
+    var h='';
+    if(q.type==='fill'){
+      var parts=q.sentence.split('___');
+      h+='<div class="qprompt">השלימי את המשפט במילה מהתיבה. שימי לב לצורה: אולי צריך ‎-ed, ‎-ing או ‎-s</div>';
+      h+='<div class="wbtitle">Word Box</div><div class="wordbox en">'+q.box.map(function(b){return '<span onclick="App.fillBox(\''+b+'\')">'+b+'</span>'}).join('')+'</div>';
+      h+='<div class="qsent en">'+esc(parts[0])+'<span class="blank" id="blankShow">&nbsp;</span>'+esc(parts[1]||'')+'</div>';
+      h+='<input class="answer" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type the word…" oninput="App.mirror()">';
+      h+='<div class="hint" id="hint"></div>';
+      h+='<div class="qactions" id="qAct"><button class="btn ghost" onclick="App.hint()">💡 רמז</button><button class="btn primary" onclick="App.checkFill()">בדיקה</button></div>';
+    } else if(q.type==='en'){
+      h+='<div class="qprompt">איך אומרים באנגלית?</div><div class="qbig">'+esc(w.he)+'</div>';
+      h+='<div class="opts two">'+q.options.map(function(o,i){return App.optBtn(i,o.w,o.id===w.id,'en')}).join('')+'</div>';
+    } else if(q.type==='he'){
+      h+='<div class="qprompt">מה הפירוש בעברית?</div><div class="qbig en">'+esc(w.w)+' <span class="sub" style="font-size:16px">('+w.pos+')</span></div>';
+      h+='<div class="opts two">'+q.options.map(function(o,i){return App.optBtn(i,o.he,o.id===w.id,'')}).join('')+'</div>';
+    } else if(q.type==='def'){
+      h+='<div class="qprompt">איזו מילה מתאימה להגדרה?</div><div class="qdef en">“'+esc(w.def)+'”</div>';
+      h+='<div class="opts two">'+q.options.map(function(o,i){return App.optBtn(i,o.w,o.id===w.id,'en')}).join('')+'</div>';
+    } else if(q.type==='use'){
+      h+='<div class="qprompt">באיזה משפט המילה משמשת <b>נכון</b>?</div><div class="qbig en" style="font-size:32px">'+esc(w.w)+'</div>';
+      h+='<div class="opts">'+q.options.map(function(o,i){return App.optBtn(i,o.t,o.ok,'en sent')}).join('')+'</div>';
+    }
+    h+='<div class="fb" id="fb"></div>';
+    $('qCard').innerHTML=h;
+    if(q.type==='fill'){setTimeout(function(){var a=$('ans');if(a&&window.innerWidth>700)a.focus()},60)}
+  },
+  optBtn:function(i,label,ok,cls){
+    return '<button class="opt '+cls+'" data-ok="'+(ok?1:0)+'" onclick="App.pick(this)"><span class="k">'+(i+1)+'</span><span>'+esc(label)+'</span></button>';
+  },
+  mirror:function(){var v=$('ans').value;$('blankShow').innerHTML=v?esc(v):'&nbsp;'},
+  fillBox:function(word){if(App.quiz.answered)return;var a=$('ans');a.value=word;App.mirror();a.focus()},
+  hint:function(){
+    var q=App.quiz.q(); if(App.quiz.answered)return;
+    var a=q.answers[0]; q.hinted=(q.hinted||0)+1; App.quiz.hints++;
+    var show=Math.min(a.length-1,q.hinted+1);
+    $('hint').innerHTML='<span class="en">'+esc(a.slice(0,show))+'…</span> · '+a.length+' אותיות';
+  },
+  checkFill:function(){
+    var Q=App.quiz,q=Q.q(); if(Q.answered)return;
+    var v=$('ans').value; if(!norm(v)){$('ans').focus();toast('כתבי מילה בתוך התיבה');return}
+    var ok=q.answers.some(function(a){return norm(a)===norm(v)});
+    var nearBase = !ok && norm(v)===norm(q.word.w);
+    $('ans').classList.add(ok?'ok':'bad'); $('ans').disabled=true;
+    $('blankShow').textContent=q.answers[0];
+    App.finishQ(ok,v,q.answers[0],nearBase);
+  },
+  pick:function(btn){
+    var Q=App.quiz,q=Q.q(); if(Q.answered)return;
+    var ok=btn.getAttribute('data-ok')==='1';
+    var all=document.querySelectorAll('#qCard .opt');
+    all.forEach(function(b){b.disabled=true;if(b.getAttribute('data-ok')==='1')b.classList.add('ok');else if(b!==btn)b.classList.add('dim')});
+    if(!ok)btn.classList.add('bad');
+    var given=btn.querySelector('span:last-child').textContent;
+    var right=document.querySelector('#qCard .opt[data-ok="1"] span:last-child').textContent;
+    App.finishQ(ok,given,right,false);
+  },
+  finishQ:function(ok,given,right,nearBase){
+    var Q=App.quiz,q=Q.q(),w=q.word; Q.answered=true;
+    if(ok){Q.correct++;Q.streak++}else Q.streak=0;
+    Q.log.push({w:w.id,t:q.type,ok:ok,g:given,c:right});
+    $('qScore').textContent='✓ '+Q.correct;
+    var praise=['מעולה!','בול!','יפה מאוד!','כל הכבוד!','מצוין!','אלופה!'];
+    var fb=$('fb'); fb.className='fb on '+(ok?'ok':'bad');
+    var h='<h4>'+(ok?'✅ '+praise[Math.floor(Math.random()*praise.length)]:'❌ לא בדיוק')+'</h4>';
+    if(!ok){
+      if(nearBase) h+='<div>בחרת את המילה הנכונה, אבל צריך לשנות את הצורה שלה: <b class="en">'+esc(right)+'</b></div>';
+      else h+='<div>התשובה הנכונה: <b class="en">'+esc(right)+'</b></div>';
+    }
+    if(q.type==='fill'&&q.note) h+='<div class="note">📌 '+esc(q.note)+'</div>';
+    h+='<div class="wc"><span class="en">'+esc(w.show)+'</span> <span class="sub en">('+w.pos+')</span> = <b>'+esc(w.he)+'</b><div class="en" style="font-weight:400;color:#d7ddf5;margin-top:4px">'+esc(w.def)+'</div></div>';
+    h+='<div class="qactions"><button class="btn primary block" onclick="App.next()">'+(Q.i+1<Q.qs.length?'לשאלה הבאה ←':'לתוצאות 🏆')+'</button></div>';
+    fb.innerHTML=h;
+    var act=$('qAct'); if(act)act.style.display='none';
+    setTimeout(function(){fb.scrollIntoView({behavior:'smooth',block:'nearest'})},80);
+    if(ok&&Q.streak>0&&Q.streak%5===0){var s=$('streak');s.textContent='🔥 '+Q.streak+' תשובות נכונות ברצף!';s.classList.add('on');setTimeout(function(){s.classList.remove('on')},1800)}
+  },
+  next:function(){
+    var Q=App.quiz; if(!Q.answered)return;
+    Q.i++; if(Q.i>=Q.qs.length)return App.finish();
+    App.renderQ();
+  },
+
+  /* ---------- SUMMARY ---------- */
+  finish:function(){
+    var Q=App.quiz; clearInterval(Q.timer);
+    var total=Q.qs.length, pct=Math.round(Q.correct/total*100), dur=Math.round((Date.now()-Q.t0)/1000);
+    var perType={}; Q.log.forEach(function(l){perType[l.t]=perType[l.t]||{c:0,t:0};perType[l.t].t++;if(l.ok)perType[l.t].c++});
+    var mistakes=Q.log.filter(function(l){return!l.ok}).map(function(l){return{w:l.w,t:l.t,g:String(l.g).slice(0,160),c:String(l.c).slice(0,160)}});
+    var rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),ts:Date.now(),who:App.user.role==='parent'?'abed-test':'ayah',
+      set:SETS[0].id,mode:Q.mode,nWords:Q.words.length,words:Q.words,types:Q.types,total:total,correct:Q.correct,pct:pct,dur:dur,hints:Q.hints,perType:perType,mistakes:mistakes};
+    App.last={rec:rec,log:Q.log};
+    App.go('sum');
+    var titles=pct===100?'מושלם! 100%! 🏆':pct>=90?'וואו, כמעט מושלם!':pct>=75?'כל הכבוד, עבודה יפה!':pct>=55?'יפה! עוד קצת תרגול':'צעד ראשון. ממשיכים לתרגל 💪';
+    $('sumTitle').textContent=titles;
+    var stars=pct>=90?3:pct>=70?2:pct>=40?1:0;
+    $('sumStars').innerHTML='<span style="opacity:'+(stars>=1?1:.2)+'">⭐</span><span style="opacity:'+(stars>=2?1:.2)+'">⭐</span><span style="opacity:'+(stars>=3?1:.2)+'">⭐</span>';
+    var C=2*Math.PI*80, col=pct>=85?'#2fd08a':pct>=60?'#e3b341':'#ff6b7a';
+    $('sumRing').innerHTML='<svg width="190" height="190"><circle cx="95" cy="95" r="80" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"/><circle id="ringArc" cx="95" cy="95" r="80" fill="none" stroke="'+col+'" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'" style="transition:stroke-dashoffset 1.2s ease"/></svg><div class="pct"><div><b>'+pct+'%</b><span>'+Q.correct+' מתוך '+total+'</span></div></div>';
+    setTimeout(function(){var a=$('ringArc');if(a)a.style.strokeDashoffset=C*(1-pct/100)},60);
+    $('sumStats').innerHTML='<div class="stat"><div class="v">'+fmtTime(dur)+'</div><div class="l">זמן</div></div><div class="stat"><div class="v">'+Q.words.length+'</div><div class="l">מילים</div></div><div class="stat"><div class="v">'+mistakes.length+'</div><div class="l">טעויות</div></div>';
+    $('sumTypes').innerHTML=TYPES.filter(function(t){return perType[t.id]}).map(function(t){var p=perType[t.id],pp=Math.round(p.c/p.t*100);
+      return '<div class="typerow"><div class="nm">'+t.ic+' '+t.name+'</div><div class="tb"><i style="width:'+pp+'%;background:'+(pp>=85?'var(--ok)':pp>=60?'var(--gold)':'var(--bad)')+'"></i></div><div class="vv">'+p.c+'/'+p.t+'</div></div>'}).join('');
+    if(mistakes.length){
+      $('sumMistakesCard').style.display='';
+      $('sumMistakes').innerHTML=mistakes.map(function(m){var w=wordById(m.w),t=typeById(m.t);
+        return '<div class="mist"><div><span class="w en">'+esc(w.w)+'</span> = '+esc(w.he)+' <span class="sub">· '+t.name+'</span></div><div class="en" style="margin-top:4px"><span class="g">'+esc(m.g)+'</span> <span class="c">'+esc(m.c)+'</span></div></div>'}).join('');
+      $('retryBtn').style.display='';
+    } else {$('sumMistakesCard').style.display='none';$('retryBtn').style.display='none'}
+    if(pct>=80)App.confetti();
+    if(rec.who==='ayah'){
+      $('sumSaved').innerHTML='<span class="dot"></span> שומר את התוצאה…';
+      DB.save(rec).then(function(where){
+        $('sumSaved').innerHTML=where==='cloud'?'<span class="dot cloud"></span> התוצאה נשמרה, ואבא יכול לראות אותה':'<span class="dot local"></span> נשמר במכשיר הזה. התוצאה תעלה לענן כשיהיה חיבור';
+        App.history=[rec].concat(App.history.filter(function(r){return r.id!==rec.id}));
+      });
+    } else {
+      $('sumSaved').innerHTML='<span class="dot"></span> מרתון ניסיון של אבא. לא נשמר בתוצאות של איה';
+    }
+    App.quiz=null;
+  },
+  retryMistakes:function(){
+    if(!App.last)return;
+    var pool=SETS[0].words, seen={}, qs=[];
+    App.last.rec.mistakes.forEach(function(m){var key=m.w+'|'+m.t;if(seen[key])return;seen[key]=1;var w=wordById(m.w);if(w)qs.push(Engine.make(w,m.t,pool))});
+    var words={},types={}; qs.forEach(function(q){words[q.word.id]=1;types[q.type]=1});
+    App.launch(Object.keys(words).map(wordById),TYPES.map(function(t){return t.id}).filter(function(t){return types[t]}),'retry',shuffle(qs));
+  },
+  confetti:function(){
+    var box=document.createElement('div');box.className='confetti';var cols=['#e3b341','#f6d27a','#2fd08a','#6aa8ff','#ff8fc8','#b69bff'];
+    for(var i=0;i<90;i++){var c=document.createElement('i');c.style.left=Math.random()*100+'%';c.style.background=cols[i%cols.length];c.style.animationDuration=(2+Math.random()*2.5)+'s';c.style.animationDelay=(Math.random()*.6)+'s';c.style.transform='rotate('+Math.random()*360+'deg)';box.appendChild(c)}
+    document.body.appendChild(box);setTimeout(function(){box.remove()},5500);
+  },
+
+  /* ---------- HISTORY ---------- */
+  loadHistory:function(force){
+    var parent=App.user.role==='parent';
+    $('histTitle').textContent=parent?'התוצאות של איה':'ההיסטוריה שלי';
+    $('histList').innerHTML='<div class="empty">טוען…</div>';
+    if(force){toast('מרענן…')}
+    DB.list().then(function(h){App.history=h;App.renderHistory(h)});
+  },
+  renderHistory:function(h){
+    var n=h.length;
+    var avg=n?Math.round(h.reduce(function(s,r){return s+r.pct},0)/n):0;
+    var totalQ=h.reduce(function(s,r){return s+r.total},0), totalT=h.reduce(function(s,r){return s+(r.dur||0)},0);
+    $('histStats').innerHTML='<div class="stat"><div class="v">'+n+'</div><div class="l">מרתונים</div></div><div class="stat"><div class="v">'+(n?avg+'%':'–')+'</div><div class="l">ממוצע</div></div><div class="stat"><div class="v">'+totalQ+'</div><div class="l">שאלות · '+Math.round(totalT/60)+' דק׳</div></div>';
+    if(!n){
+      $('histChart').innerHTML='<div class="empty">עוד אין מרתונים. אחרי המרתון הראשון יופיע כאן גרף.</div>';
+      $('histWeak').innerHTML='<div class="empty">—</div>';
+      $('histList').innerHTML='<div class="empty">עוד אין מרתונים שמורים'+(DB.mode==='local'?' (אין כרגע חיבור לענן)':'')+'.</div>';
+      return;
+    }
+    /* chart */
+    var pts=h.slice().reverse().slice(-20), W=760, H=190, pl=34, pr=12, pt=14, pb=26;
+    var x=function(i){return pts.length===1?(W+pl-pr)/2:pl+i*(W-pl-pr)/(pts.length-1)}, y=function(p){return pt+(100-p)*(H-pt-pb)/100};
+    var svg='<svg class="chart" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">';
+    [0,50,100].forEach(function(g){svg+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(g)+'" y2="'+y(g)+'" stroke="rgba(255,255,255,.08)"/><text x="'+(pl-6)+'" y="'+(y(g)+4)+'" fill="#9fb0d6" font-size="11" text-anchor="end" font-family="Nunito">'+g+'</text>'});
+    var path=pts.map(function(r,i){return(i?'L':'M')+x(i)+','+y(r.pct)}).join(' ');
+    if(pts.length>1)svg+='<path d="'+path+' L'+x(pts.length-1)+','+y(0)+' L'+x(0)+','+y(0)+' Z" fill="rgba(227,179,65,.12)"/><path d="'+path+'" fill="none" stroke="#e3b341" stroke-width="3" stroke-linejoin="round"/>';
+    pts.forEach(function(r,i){svg+='<circle cx="'+x(i)+'" cy="'+y(r.pct)+'" r="5" fill="'+(r.pct>=85?'#2fd08a':r.pct>=60?'#e3b341':'#ff6b7a')+'" stroke="#0b1730" stroke-width="2"><title>'+r.pct+'%</title></circle>'});
+    svg+='</svg>';
+    $('histChart').innerHTML=svg+'<div class="sub" style="text-align:center;font-size:12px">'+pts.length+' המרתונים האחרונים, מהישן לחדש</div>';
+    /* weak words */
+    var weak=App.weakWords(h);
+    $('histWeak').innerHTML=weak.length?'<div class="weak">'+weak.slice(0,12).map(function(x){return '<span><span class="en">'+esc(x.w.w)+'</span><i>×'+x.n+'</i></span>'}).join('')+'</div>':'<div class="empty">אין טעויות בכלל! 🎉</div>';
+    /* list */
+    var modeName={normal:'מרתון',weak:'מילים חלשות',retry:'תרגול טעויות'};
+    $('histList').innerHTML=h.map(function(r,idx){
+      var types=(r.types||[]).map(function(t){var T=typeById(t);return T?T.ic:''}).join(' ');
+      var det='<div class="hdet" id="hd'+idx+'">';
+      TYPES.forEach(function(t){var p=r.perType&&r.perType[t.id];if(!p)return;var pp=Math.round(p.c/p.t*100);
+        det+='<div class="typerow"><div class="nm">'+t.ic+' '+t.name+'</div><div class="tb"><i style="width:'+pp+'%;background:'+(pp>=85?'var(--ok)':pp>=60?'var(--gold)':'var(--bad)')+'"></i></div><div class="vv">'+p.c+'/'+p.t+'</div></div>'});
+      if(r.mistakes&&r.mistakes.length){det+='<div style="margin-top:10px">'+r.mistakes.map(function(m){var w=wordById(m.w),t=typeById(m.t);if(!w||!t)return'';
+        return '<div class="mist"><div><span class="w en">'+esc(w.w)+'</span> = '+esc(w.he)+' <span class="sub">· '+t.name+'</span></div><div class="en" style="margin-top:4px"><span class="g">'+esc(m.g)+'</span> <span class="c">'+esc(m.c)+'</span></div></div>'}).join('')+'</div>'}
+      else det+='<div class="sub" style="margin-top:8px">בלי טעויות 🎉</div>';
+      det+='</div>';
+      return '<button class="hrow" onclick="var d=document.getElementById(\'hd'+idx+'\');d.classList.toggle(\'on\')"><div class="score '+scoreCls(r.pct)+'">'+r.pct+'%</div><div><div class="d">'+fmtDate(r.ts)+(r.pending?' <span class="sub">(ממתין לסנכרון)</span>':'')+'</div><div class="m">'+(modeName[r.mode]||'מרתון')+' · '+r.nWords+' מילים · '+r.correct+'/'+r.total+' · '+fmtTime(r.dur||0)+(r.hints?' · '+r.hints+' רמזים':'')+'</div></div><div class="m">'+types+'</div></button>'+det;
+    }).join('');
+  }
+};
+
+/* =========================================================
+   FLASHCARDS
+   ========================================================= */
+var Cards = {
+  order:[],i:0,
+  init:function(){
+    if(!Cards.order.length)Cards.order=SETS[0].words.map(function(_,i){return i});
+    Cards.show();
+    $('wordList').innerHTML=SETS[0].words.map(function(w,i){
+      return '<div class="lw"><div class="n">'+(i+1)+'</div><div><div class="en"><b>'+esc(w.show)+'</b> <span>('+w.pos+') – '+esc(w.def)+'</span></div><div class="he2">'+esc(w.he)+' · <span style="font-family:Tahoma,Arial;color:#cfd8ff;font-weight:400">'+esc(w.ar)+'</span></div></div></div>'}).join('');
+  },
+  show:function(){
+    var w=SETS[0].words[Cards.order[Cards.i]];
+    $('flip').classList.remove('on');
+    setTimeout(function(){
+      $('fcW').textContent=w.show; $('fcP').textContent=w.pos;
+      $('fcHe').textContent=w.he; $('fcAr').textContent=w.ar; $('fcDf').textContent=w.def;
+      var f=w.fill[0]; $('fcEx').textContent=f.s.replace('___',f.a[0]);
+      $('fcPos').textContent=(Cards.i+1)+' / '+Cards.order.length;
+    },150);
+  },
+  move:function(d){Cards.i=(Cards.i+d+Cards.order.length)%Cards.order.length;Cards.show()},
+  shuffle:function(){Cards.order=shuffle(Cards.order);Cards.i=0;Cards.show();toast('הכרטיסיות עורבבו')}
+};
+
+App.init();
+</script>
+</body>
+</html>
