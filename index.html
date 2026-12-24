@@ -1102,7 +1102,7 @@ function vHome(){
   else if (S.dbError) body = '<div class="card note">' + ic('info') + '<div><b>Missions can’t load right now.</b><br>Try reopening the page in a minute.</div></div>';
   else if (!S.config) body = vSetup();
   else body = '<div class="who">Who’s flying today?</div><div class="kids">' + kidsList().map(function(k){ return vKidCard(k.id); }).join('') + '</div>' +
-    '<div class="home-links"><button class="parent-btn board-btn" data-act="board">' + ic('trophy') + ' Scoreboard</button><button class="parent-btn" data-act="parent">' + ic('lock') + ' Parent zone</button></div>';
+    '<div class="home-links"><button class="parent-btn board-btn" data-act="board">' + ic('trophy') + ' Scoreboard</button><a class="parent-btn" href="yousef-math.html" style="text-decoration:none">🧠 Yousef’s math practice</a><button class="parent-btn" data-act="parent">' + ic('lock') + ' Parent zone</button></div>';
   return '<div class="horizon" aria-hidden="true"></div><main class="home">' + vLogo() +
     '<p class="tagline">One mission a day · up to ' + R.maxPoints + ' points</p>' +
     '<p class="date-line">' + esc(fmtDate(todayStr(), {weekday:'long', month:'long', day:'numeric'})) + '</p>' + body + '</main>';
