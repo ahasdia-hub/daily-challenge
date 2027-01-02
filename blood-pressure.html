@@ -83,6 +83,7 @@ td.v bdi{font-weight:700;font-size:1.05rem;margin-inline-end:10px}td.v .st{displ
 .empty{color:var(--muted);text-align:center;padding:26px 8px;margin:0}
 .note{font-size:.88rem;color:var(--muted)}
 .note p{margin:0 0 8px}.note p:last-child{margin:0}
+#gate{max-width:340px;margin:40px auto;width:calc(100% - 32px)}#gate label{font-size:1rem}#code{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--field);letter-spacing:.3em;direction:ltr;margin-bottom:12px}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:10px;padding:8px 16px;display:flex;gap:12px;align-items:center;z-index:5;max-width:92vw}
 #toast button{background:none;border:0;color:var(--gold);font-weight:700;min-height:40px;cursor:pointer}
 [hidden]{display:none!important}
@@ -96,7 +97,13 @@ td.v bdi{font-weight:700;font-size:1.05rem;margin-inline-end:10px}td.v .st{displ
 </head>
 <body>
 <header><div><h1>מעקב לחץ דם</h1></div></header>
-<main>
+<form class="card" id="gate" autocomplete="off">
+  <label for="code">קוד כניסה</label>
+  <input class="big" type="password" id="code" inputmode="numeric" maxlength="4" autocomplete="off" autofocus>
+  <p class="err" id="codeErr" role="alert"></p>
+  <button class="btn primary">כניסה</button>
+</form>
+<main id="app" hidden>
 <section class="card" id="formCard">
   <h2 id="formTitle">מדידה חדשה</h2>
   <form id="f" novalidate>
@@ -373,7 +380,27 @@ window.addEventListener('storage',function(e){if(e.key===KEY){if(editing)endEdit
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&!manualTime&&!editing&&!$('sys').value){setNow();suggest();render()}});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 
-load();if(recs.length)setHand(recs[recs.length-1].hand);setNow();suggest();render();
+// Screen lock only: the code of a static page can be bypassed by someone technical
+var GATE='d1c2aebbadf50bb62053d93fdf07dc073d04f3e02092e4da73e674bcab1b07dc',OPEN='bp-open';
+function unlock(){
+  $('gate').hidden=true;$('app').hidden=false;
+  load();if(recs.length)setHand(recs[recs.length-1].hand);setNow();suggest();render();
+}
+function check(){
+  var v=$('code').value,te=new TextEncoder();$('codeErr').textContent='';
+  if(!/^\d{4}$/.test(v)){$('codeErr').textContent='הקוד הוא 4 ספרות.';return}
+  crypto.subtle.importKey('raw',te.encode(v),'PBKDF2',false,['deriveBits']).then(function(k){
+    return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:te.encode('bp-tracker-gate'),iterations:300000},k,256);
+  }).then(function(b){
+    var x=Array.from(new Uint8Array(b)).map(function(n){return n.toString(16).padStart(2,'0')}).join('');
+    if(x===GATE){try{sessionStorage.setItem(OPEN,GATE)}catch(e){}$('code').value='';unlock()}
+    else{$('code').value='';$('codeErr').textContent='קוד שגוי. נסו שוב.';$('code').focus()}
+  }).catch(function(){$('codeErr').textContent='לא ניתן לבדוק את הקוד. פתחו את הדף בכתובת https.'});
+}
+$('gate').addEventListener('submit',function(e){e.preventDefault();check()});
+$('code').addEventListener('input',function(){$('codeErr').textContent='';if(this.value.length===4)check()});
+var was=null;try{was=sessionStorage.getItem(OPEN)}catch(e){}
+if(was===GATE)unlock();
 })();
 </script>
 </body>
