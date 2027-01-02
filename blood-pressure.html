@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14284b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="לחץ דם">
+<title>מעקב לחץ דם</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314284b'/%3E%3Cpath d='M4 17h6l3-8 5 15 3-7h7' fill='none' stroke='%23e0b24a' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5f9; --card:#fff; --ink:#14223b; --muted:#56627a; --line:#d5dbe6; --grid:#e6eaf1;
+  --navy:#14284b; --onnavy:#fff; --gold:#e0b24a; --sys:#2f5fb3; --dia:#b07d12;
+  --ok:#1c7a4a; --mid:#8a5a00; --high:#b3261e; --field:#fff; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0c1526; --card:#14213a; --ink:#eef2fa; --muted:#aab6cc; --line:#33435f; --grid:#24334f;
+  --navy:#0a1222; --sys:#5f8fe0; --dia:#bd8a1f;
+  --ok:#6fd09c; --mid:#f0c069; --high:#ff9a90; --field:#0f1a2f; color-scheme:dark;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,Assistant,system-ui,"Segoe UI",Arial,sans-serif}
+header{background:var(--navy);color:var(--onnavy);border-bottom:3px solid var(--gold);padding:18px 16px}
+header div,main{max-width:1000px;margin:auto}
+h1{font-size:1.5rem;margin:0;line-height:1.25}
+h2{font-size:1.1rem;margin:0 0 12px}
+main{padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+@media(min-width:820px){main{grid-template-columns:330px minmax(0,1fr);align-items:start}#formCard{position:sticky;top:16px}}
+.side{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.row>*{min-width:0}
+label,legend{display:block;font-size:.9rem;font-weight:500;color:var(--muted);margin-bottom:4px;padding:0}
+input,button{font:inherit;color:inherit}
+input[type=date],input[type=time],input[type=number]{width:100%;min-width:0;height:48px;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:0 10px;-webkit-appearance:none;appearance:none}
+input.big{height:64px;font-size:1.9rem;font-weight:700;text-align:center;-moz-appearance:textfield}
+input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--field)}
+.seg label{flex:1;margin:0;position:relative}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 10px;color:var(--ink);white-space:nowrap}
+.seg input:checked+span{background:var(--navy);color:#fff;box-shadow:inset 0 -3px var(--gold)}
+.seg input:focus-visible+span{outline:3px solid var(--gold);outline-offset:-3px}
+.step{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--field)}
+.step button{width:44px;flex:none;border:0;background:none;font-size:1.3rem;cursor:pointer}
+.step input{border:0;text-align:center;height:46px;border-radius:0;padding:0;-moz-appearance:textfield}
+.btn{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:0 14px;cursor:pointer}
+.primary{width:100%;min-height:52px;background:var(--navy);color:#fff;border-color:var(--gold);font-weight:700;font-size:1.05rem}
+.err{color:var(--high);font-weight:500;margin:0 0 10px}
+.err:empty{display:none}
+#result{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+#result:empty{display:none}
+#result p{margin:4px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:10px}
+.filters .seg span{min-height:44px;font-size:.92rem}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.tile b{display:block;font-size:clamp(1.15rem,5.2vw,1.75rem);line-height:1.25;direction:ltr;text-align:right}
+.tile small{color:var(--muted);display:block;font-size:.82rem}
+.st{font-weight:500;white-space:nowrap}
+.ok{color:var(--ok)}.mid{color:var(--mid)}.high{color:var(--high)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.88rem;color:var(--muted);margin-bottom:6px}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-inline-end:6px;border-radius:2px}
+#plot{position:relative}
+canvas{display:block;width:100%;height:260px;touch-action:pan-y}
+#tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:8px;padding:6px 10px;font-size:.85rem;white-space:nowrap;top:0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:.82rem;color:var(--muted);font-weight:500;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:6px 4px;border-bottom:1px solid var(--grid)}
+td.v bdi{font-weight:700;font-size:1.05rem;margin-inline-end:10px}td.v .st{display:inline-block;font-size:.9rem}
+@media(max-width:480px){td.v .st{display:block;line-height:1.2}}
+.day td{background:var(--bg);font-weight:500;font-size:.9rem;border:0;padding:7px 8px}
+.act{text-align:left;white-space:nowrap}
+.act button{border:0;background:none;width:40px;height:44px;cursor:pointer;color:var(--muted);padding:0}
+.act svg{width:19px;height:19px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.head h2{margin:0}.tools{display:flex;flex-wrap:wrap;gap:8px}
+.empty{color:var(--muted);text-align:center;padding:26px 8px;margin:0}
+.note{font-size:.88rem;color:var(--muted)}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:10px;padding:8px 16px;display:flex;gap:12px;align-items:center;z-index:5;max-width:92vw}
+#toast button{background:none;border:0;color:var(--gold);font-weight:700;min-height:40px;cursor:pointer}
+[hidden]{display:none!important}
+@media print{
+  :root{--bg:#fff;--card:#fff;--ink:#000;--muted:#444;--line:#bbb;--grid:#ddd;--sys:#2f5fb3;--dia:#b07d12;--ok:#1c7a4a;--mid:#8a5a00;--high:#b3261e;color-scheme:light}
+  header{background:none;color:#000}
+  main{display:block}#formCard,.filters,.tools,.act,#toast,#tip,.screen{display:none!important}
+  .card,.tiles{margin-bottom:12px}tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><div><h1>מעקב לחץ דם</h1></div></header>
+<main>
+<section class="card" id="formCard">
+  <h2 id="formTitle">מדידה חדשה</h2>
+  <form id="f" novalidate>
+    <div class="row">
+      <div><label for="date">תאריך</label><input type="date" id="date"></div>
+      <div><label for="time">שעה</label><input type="time" id="time"></div>
+    </div>
+    <div class="row">
+      <fieldset><legend>יד</legend><div class="seg">
+        <label><input type="radio" name="hand" value="R"><span>ימין</span></label>
+        <label><input type="radio" name="hand" value="L" checked><span>שמאל</span></label>
+      </div></fieldset>
+      <div><label for="n">מס׳ מדידה</label><div class="step">
+        <button type="button" id="up" aria-label="הגדלת מספר המדידה">+</button>
+        <input type="number" id="n" inputmode="numeric" min="1" max="20">
+        <button type="button" id="down" aria-label="הקטנת מספר המדידה">−</button>
+      </div></div>
+    </div>
+    <div class="row">
+      <div><label for="sys">עליון (סיסטולי)</label><input class="big" type="number" id="sys" inputmode="numeric"></div>
+      <div><label for="dia">תחתון (דיאסטולי)</label><input class="big" type="number" id="dia" inputmode="numeric"></div>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn primary" id="save">שמירת מדידה</button>
+    <button type="button" class="btn" id="cancel" style="width:100%;margin-top:8px" hidden>ביטול עריכה</button>
+  </form>
+  <div id="result" aria-live="polite"></div>
+</section>
+
+<div class="side">
+  <div class="filters">
+    <fieldset><legend hidden>תקופה</legend><div class="seg">
+      <label><input type="radio" name="per" value="7"><span>7 ימים</span></label>
+      <label><input type="radio" name="per" value="30" checked><span>30 ימים</span></label>
+      <label><input type="radio" name="per" value="90"><span>90 ימים</span></label>
+      <label><input type="radio" name="per" value="0"><span>הכול</span></label>
+    </div></fieldset>
+    <fieldset><legend hidden>יד להצגה</legend><div class="seg">
+      <label><input type="radio" name="fh" value="" checked><span>שתי הידיים</span></label>
+      <label><input type="radio" name="fh" value="R"><span>ימין</span></label>
+      <label><input type="radio" name="fh" value="L"><span>שמאל</span></label>
+    </div></fieldset>
+  </div>
+  <section class="tiles" id="tiles" aria-label="ממוצעים"></section>
+  <section class="card" id="chartCard">
+    <h2 id="chartTitle"></h2>
+    <div class="legend"><span><i style="background:var(--sys)"></i>עליון</span><span><i style="background:var(--dia)"></i>תחתון</span><span>קו מקווקו: סף 135/85 במדידה ביתית</span></div>
+    <div id="plot"><canvas id="c" role="img" aria-label="גרף לחץ דם לאורך זמן. הנתונים מופיעים גם בטבלה."></canvas><div id="tip" hidden></div></div>
+  </section>
+  <section class="card">
+    <div class="head"><h2>המדידות</h2><div class="tools">
+      <button class="btn" id="print">הדפסה / PDF</button><button class="btn" id="csv">ייצוא לאקסל</button>
+    </div></div>
+    <div id="list"></div>
+  </section>
+  <section class="card note">
+    <p>הסיווג לפי ספי המדידה הביתית של האיגוד האירופי לקרדיולוגיה (ESC 2024): תקין מתחת ל־120/70, מוגבר עד 134/84, גבוה החל מ־135/85. הוא מיועד למבוגרים, ומדידה בודדת אינה אבחנה. את הממוצעים כדאי להראות לרופא.</p>
+    <div class="screen">
+      <p>המדידות נשמרות רק בדפדפן של המכשיר הזה. ניקוי נתוני הדפדפן מוחק אותן, לכן כדאי לשמור גיבוי מדי פעם.</p>
+      <div class="tools"><button class="btn" id="backup">שמירת גיבוי</button><button class="btn" id="restore">שחזור מגיבוי</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+    </div>
+  </section>
+</div>
+</main>
+<div id="toast" role="status" hidden><span></span><button type="button">ביטול</button></div>
+
+<script>
+(function(){
+'use strict';
+var KEY='bp-records-v1', $=function(id){return document.getElementById(id)};
+var recs=[], editing=null, manualTime=false, manualN=false, pts=[], hover=-1, toastT;
+
+function valid(r){
+  return r&&/^\d{4}-\d\d-\d\d$/.test(r.date)&&/^\d\d:\d\d$/.test(r.time)&&!isNaN(new Date(r.date+'T'+r.time))&&(r.hand==='R'||r.hand==='L')&&
+    Number.isInteger(r.n)&&r.n>=1&&r.n<=20&&Number.isInteger(r.sys)&&r.sys>=50&&r.sys<=300&&
+    Number.isInteger(r.dia)&&r.dia>=20&&r.dia<=200&&r.sys>r.dia;
+}
+function clean(a){return (Array.isArray(a)?a:[]).filter(valid).map(function(r){return{date:r.date,time:r.time,hand:r.hand,n:r.n,sys:r.sys,dia:r.dia}})}
+function key(r){return[r.date,r.time,r.hand,r.n].join('|')}
+function load(){try{recs=clean(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){recs=[]}}
+function store(next){
+  next.sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time)||a.n-b.n||a.hand.localeCompare(b.hand)});
+  try{localStorage.setItem(KEY,JSON.stringify(next))}
+  catch(e){$('err').textContent='הדפדפן חוסם שמירה. נסו לפתוח את הדף מחוץ לגלישה פרטית.';return false}
+  recs=next;return true;
+}
+function p2(x){return String(x).padStart(2,'0')}
+function iso(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function dm(s){var a=s.split('-');return +a[2]+'.'+ +a[1]}
+function dLong(s){return new Date(s+'T12:00').toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function hand(h){return h==='R'?'ימין':'שמאל'}
+function cat(s,d){
+  if(s>=135||d>=85)return['high','▲ גבוה'];
+  if(s>=120||d>=70)return['mid','● מוגבר'];
+  return['ok','✓ תקין'];
+}
+function avg(a){
+  if(!a.length)return null;var s=0,d=0;a.forEach(function(r){s+=r.sys;d+=r.dia});
+  return{sys:Math.round(s/a.length),dia:Math.round(d/a.length),n:a.length};
+}
+function pick(name){return document.querySelector('input[name='+name+']:checked').value}
+function setHand(h){document.querySelector('input[name=hand][value='+h+']').checked=true}
+
+// Next number in the same sitting: same hand, within 30 minutes
+function suggest(){
+  if(manualN||editing)return;
+  var t=new Date($('date').value+'T'+$('time').value),h=pick('hand'),m=0;
+  recs.forEach(function(r){var g=(t-new Date(r.date+'T'+r.time))/6e4;if(r.hand===h&&g>=0&&g<=30)m=Math.max(m,r.n)});
+  $('n').value=Math.min(m+1,20);
+}
+function setNow(){var d=new Date();$('date').value=iso(d);$('time').value=p2(d.getHours())+':'+p2(d.getMinutes())}
+
+function shown(){
+  var per=+pick('per'),h=pick('fh'),from='';
+  if(per){var d=new Date();d.setDate(d.getDate()-per+1);from=iso(d)}
+  return recs.filter(function(r){return r.date>=from&&(!h||r.hand===h)});
+}
+function render(){
+  var a=shown(),html='';
+  [['ממוצע',a],['יד ימין',a.filter(function(r){return r.hand==='R'})],['יד שמאל',a.filter(function(r){return r.hand==='L'})]].forEach(function(t){
+    var v=avg(t[1]),k=v&&cat(v.sys,v.dia);
+    html+='<div class="tile"><small>'+t[0]+'</small><b>'+(v?v.sys+'/'+v.dia:'–')+'</b>'+
+      (v?'<span class="st '+k[0]+'">'+k[1]+'</span><small>'+(v.n===1?'מדידה אחת':v.n+' מדידות')+'</small>':'<small>אין מדידות</small>')+'</div>';
+  });
+  $('tiles').innerHTML=html;
+  if(!a.length){
+    $('list').innerHTML='<p class="empty">'+(recs.length?'אין מדידות בתקופה וביד שנבחרו.':'עדיין אין מדידות. המדידה הראשונה שתשמרו תופיע כאן.')+'</p>';
+  }else{
+    var t='<table><thead><tr><th>שעה</th><th>יד</th><th>מס׳</th><th>תוצאה</th><th class="act"><span hidden>פעולות</span></th></tr></thead><tbody>',day='';
+    a.slice().reverse().forEach(function(r){
+      if(r.date!==day){day=r.date;var v=avg(a.filter(function(x){return x.date===day}));
+        t+='<tr class="day"><td colspan="5">'+dLong(day)+(v.n>1?' · ממוצע <bdi dir="ltr">'+v.sys+'/'+v.dia+'</bdi>':'')+'</td></tr>'}
+      var k=cat(r.sys,r.dia),i=recs.indexOf(r);
+      t+='<tr><td>'+r.time+'</td><td>'+hand(r.hand)+'</td><td>'+r.n+'</td><td class="v"><bdi dir="ltr">'+r.sys+'/'+r.dia+'</bdi><span class="st '+k[0]+'">'+k[1]+'</span></td><td class="act">'+
+        '<button type="button" data-e="'+i+'" aria-label="עריכת המדידה משעה '+r.time+'"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></button>'+
+        '<button type="button" data-d="'+i+'" aria-label="מחיקת המדידה משעה '+r.time+'"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg></button></td></tr>';
+    });
+    $('list').innerHTML=t+'</tbody></table>';
+  }
+  series(a);
+}
+function series(a){
+  var days=[];a.forEach(function(r){if(days.indexOf(r.date)<0)days.push(r.date)});
+  if(days.length>1){
+    $('chartTitle').textContent='ממוצע יומי';
+    pts=days.map(function(d){var v=avg(a.filter(function(r){return r.date===d}));
+      return{x:+new Date(d+'T12:00'),l:dm(d),t:dLong(d)+(v.n>1?' ('+v.n+' מדידות)':''),sys:v.sys,dia:v.dia}});
+  }else{
+    $('chartTitle').textContent='מדידות היום'+(days[0]&&days[0]!==iso(new Date())?' ב־'+dm(days[0]):'');
+    if(days[0]&&days[0]!==iso(new Date()))$('chartTitle').textContent='המדידות מ־'+dm(days[0]);
+    pts=a.map(function(r,i){return{x:i,l:r.time,t:r.time+', יד '+hand(r.hand)+', מדידה '+r.n,sys:r.sys,dia:r.dia}});
+  }
+  $('chartCard').hidden=pts.length<2;hover=-1;$('tip').hidden=true;draw();
+}
+function draw(){
+  if(pts.length<2)return;
+  var c=$('c'),W=c.clientWidth,H=260,q=window.devicePixelRatio||1,g=c.getContext('2d'),cs=getComputedStyle(document.documentElement);
+  if(!W)return;
+  var v=function(n){return cs.getPropertyValue(n).trim()};
+  c.width=W*q;c.height=H*q;g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,W,H);
+  var L=36,R=16,T=12,B=28,lo=Infinity,hi=0;
+  pts.forEach(function(p){lo=Math.min(lo,p.dia);hi=Math.max(hi,p.sys)});
+  lo=Math.floor((Math.min(lo,80)-5)/20)*20;hi=Math.ceil((Math.max(hi,140)+5)/20)*20;
+  var x0=pts[0].x,x1=pts[pts.length-1].x,
+    X=function(x){return L+10+(x-x0)/(x1-x0)*(W-L-R-10)},Y=function(y){return T+(hi-y)/(hi-lo)*(H-T-B)};
+  g.font='12px Heebo,Assistant,sans-serif';g.direction='ltr';g.textBaseline='middle';g.textAlign='right';
+  for(var y=lo;y<=hi;y+=20){g.strokeStyle=v('--grid');g.lineWidth=1;g.beginPath();g.moveTo(L,Y(y));g.lineTo(W-R,Y(y));g.stroke();g.fillStyle=v('--muted');g.fillText(y,L-6,Y(y))}
+  g.setLineDash([5,5]);g.strokeStyle=v('--muted');
+  [135,85].forEach(function(y){g.beginPath();g.moveTo(L,Y(y));g.lineTo(W-R,Y(y));g.stroke()});g.setLineDash([]);
+  // x labels: always the last one, then right to left as space allows
+  g.textAlign='center';var next=Infinity;
+  for(var i=pts.length-1;i>=0;i--){var px=X(pts[i].x);pts[i].px=px;
+    var lx=Math.min(px,W-18);if(next-lx>46){g.fillStyle=v('--muted');g.fillText(pts[i].l,lx,H-11);next=lx}}
+  if(hover>=0){g.strokeStyle=v('--muted');g.beginPath();g.moveTo(pts[hover].px,T);g.lineTo(pts[hover].px,H-B);g.stroke()}
+  ['sys','dia'].forEach(function(k){
+    var col=v('--'+k);g.strokeStyle=col;g.lineWidth=2;g.lineJoin='round';g.beginPath();
+    pts.forEach(function(p,i){i?g.lineTo(p.px,Y(p[k])):g.moveTo(p.px,Y(p[k]))});g.stroke();
+    if(pts.length<=45||hover>=0)pts.forEach(function(p,i){if(pts.length>45&&i!==hover)return;
+      g.beginPath();g.arc(p.px,Y(p[k]),i===hover?6:4,0,7);g.fillStyle=col;g.fill();g.strokeStyle=v('--card');g.stroke()});
+  });
+}
+function point(e){
+  if(pts.length<2)return;
+  var b=$('c').getBoundingClientRect(),x=e.clientX-b.left,m=0;
+  pts.forEach(function(p,i){if(Math.abs(p.px-x)<Math.abs(pts[m].px-x))m=i});
+  hover=m;draw();var t=$('tip'),p=pts[m];
+  t.textContent=p.t+': ';var o=document.createElement('bdi');o.dir='ltr';o.style.fontWeight=700;o.textContent=p.sys+'/'+p.dia;t.appendChild(o);
+  t.hidden=false;t.style.left=Math.max(0,Math.min(b.width-t.offsetWidth,p.px-t.offsetWidth/2))+'px';
+}
+$('c').addEventListener('pointermove',point);$('c').addEventListener('pointerdown',point);
+$('c').addEventListener('pointerleave',function(){hover=-1;$('tip').hidden=true;draw()});
+
+function toast(msg,undo){
+  var t=$('toast'),b=t.querySelector('button');t.querySelector('span').textContent=msg;b.hidden=!undo;
+  b.onclick=function(){t.hidden=true;if(undo)undo()};t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},undo?8000:3500);
+}
+function endEdit(){
+  editing=null;manualTime=manualN=false;$('formTitle').textContent='מדידה חדשה';$('save').textContent='שמירת מדידה';$('cancel').hidden=true;
+  $('sys').value=$('dia').value='';$('err').textContent='';setNow();suggest();
+}
+$('f').addEventListener('submit',function(e){
+  e.preventDefault();$('err').textContent='';
+  if(!manualTime&&!editing)setNow();
+  var r={date:$('date').value,time:$('time').value.slice(0,5),hand:pick('hand'),n:+$('n').value,sys:+$('sys').value,dia:+$('dia').value},m='',at='';
+  if(!r.date){m='חסר תאריך.';at='date'}
+  else if(!r.time){m='חסרה שעה.';at='time'}
+  else if(new Date(r.date+'T'+r.time)>Date.now()+6e4){m='התאריך והשעה עדיין לא הגיעו.';at='date'}
+  else if(!(Number.isInteger(r.n)&&r.n>=1&&r.n<=20)){m='מספר המדידה צריך להיות בין 1 ל־20.';at='n'}
+  else if(!(Number.isInteger(r.sys)&&r.sys>=50&&r.sys<=300)){m='הערך העליון צריך להיות מספר שלם בין 50 ל־300.';at='sys'}
+  else if(!(Number.isInteger(r.dia)&&r.dia>=20&&r.dia<=200)){m='הערך התחתון צריך להיות מספר שלם בין 20 ל־200.';at='dia'}
+  else if(r.sys<=r.dia){m='הערך העליון צריך להיות גדול מהתחתון. אולי הוחלפו?';at='sys'}
+  else if(recs.some(function(x){return x!==editing&&key(x)===key(r)})){m='כבר שמורה מדידה עם אותם תאריך, שעה, יד ומספר. שנו את מספר המדידה.';at='n'}
+  if(m){$('err').textContent=m;$(at).focus();return}
+  var was=editing,next=recs.filter(function(x){return x!==was});next.push(r);
+  if(!store(next))return;
+  var k=cat(r.sys,r.dia),sev=r.sys>=180||r.dia>=120;
+  $('result').innerHTML='<strong><bdi dir="ltr">'+r.sys+'/'+r.dia+'</bdi></strong> <span class="st '+k[0]+'">'+k[1]+'</span>'+
+    (sev?'<p class="high"><strong>ערך גבוה מאוד.</strong> נוחו דקה לפחות ומדדו שוב. אם יש כאב בחזה, קוצר נשימה, חולשה או נימול, כאב גב, שינוי בראייה או קושי בדיבור, התקשרו מיד ל־<a href="tel:101" style="color:inherit">101</a>. אם אין תסמינים והערך נשאר גבוה, פנו לרופא עוד היום.</p>':'');
+  if(was)endEdit();
+  else{$('sys').value=$('dia').value='';manualN=false;if(!manualTime)setNow();suggest();
+    if(manualTime)$('n').value=Math.min(r.n+1,20)}
+  if(document.activeElement)document.activeElement.blur();
+  render();toast(was?'המדידה עודכנה':'המדידה נשמרה');
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
+});
+$('cancel').onclick=endEdit;
+$('list').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.e!==undefined){
+    var r=editing=recs[+b.dataset.e];['date','time','n','sys','dia'].forEach(function(k){$(k).value=r[k]});setHand(r.hand);
+    $('formTitle').textContent='עריכת מדידה';$('save').textContent='שמירת השינוי';$('cancel').hidden=false;$('err').textContent='';$('result').textContent='';
+    $('formCard').scrollIntoView({block:'start'});$('sys').focus({preventScroll:true});
+  }else{
+    var d=recs[+b.dataset.d];if(!store(recs.filter(function(x){return x!==d})))return;
+    if(editing===d)endEdit();suggest();render();
+    toast('המדידה נמחקה',function(){if(!recs.some(function(x){return key(x)===key(d)})&&store(recs.concat(d))){suggest();render()}});
+  }
+});
+['date','time'].forEach(function(i){$(i).addEventListener('change',function(){manualTime=true;suggest()})});
+$('n').addEventListener('input',function(){manualN=true});
+function bump(d){manualN=true;$('n').value=Math.max(1,Math.min(20,(+$('n').value||1)+d))}
+$('up').onclick=function(){bump(1)};$('down').onclick=function(){bump(-1)};
+document.querySelectorAll('input[name=hand]').forEach(function(i){i.onchange=function(){manualN=false;suggest()}});
+document.querySelectorAll('input[name=per],input[name=fh]').forEach(function(i){i.onchange=render});
+
+function save(name,text,type){
+  var a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type:type}));a.href=u;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},3e4);
+}
+$('csv').onclick=function(){
+  var a=shown();if(!a.length)return toast('אין מדידות לייצוא');
+  save('blood-pressure-'+iso(new Date())+'.csv','\ufeff'+[['תאריך','שעה','יד','מס׳ מדידה','עליון','תחתון']].concat(a.map(function(r){
+    return[r.date.split('-').reverse().join('/'),r.time,hand(r.hand),r.n,r.sys,r.dia]})).map(function(x){return x.join(',')}).join('\r\n'),'text/csv;charset=utf-8');
+};
+$('backup').onclick=function(){
+  if(!recs.length)return toast('אין מדידות לגיבוי');
+  save('blood-pressure-backup-'+iso(new Date())+'.json',JSON.stringify(recs,null,1),'application/json');
+};
+$('restore').onclick=function(){$('file').click()};
+$('file').onchange=function(){
+  var f=this.files[0],inp=this;if(!f)return;
+  f.text().then(function(t){
+    var a=clean(JSON.parse(t));if(!a.length)throw 0;
+    var have={},next=recs.slice(),add=0;recs.forEach(function(r){have[key(r)]=1});
+    a.forEach(function(r){if(!have[key(r)]){have[key(r)]=1;next.push(r);add++}});
+    if(store(next)){suggest();render();toast(add?'נוספו '+add+' מדידות מהגיבוי':'כל המדידות בגיבוי כבר שמורות')}
+  }).catch(function(){toast('הקובץ אינו גיבוי תקין של הדף הזה')}).then(function(){inp.value=''});
+};
+$('print').onclick=function(){window.print()};
+window.addEventListener('beforeprint',draw);window.addEventListener('afterprint',draw);
+window.addEventListener('resize',draw);
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);
+window.addEventListener('storage',function(e){if(e.key===KEY){if(editing)endEdit();load();suggest();render()}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&!manualTime&&!editing&&!$('sys').value){setNow();suggest();render()}});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+
+load();if(recs.length)setHand(recs[recs.length-1].hand);setNow();suggest();render();
+})();
+</script>
+</body>
+</html>
