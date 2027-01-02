@@ -71,7 +71,8 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .pm{border-radius:1px;background:var(--pm);width:10px;height:10px;transform:rotate(45deg)}
 .part td{font-size:.9rem;color:var(--muted);padding:8px 8px 4px;border:0}.part b{color:var(--ink);font-weight:500}
 #plot{position:relative}
-canvas{display:block;width:100%;height:410px;touch-action:pan-y}
+#scroll{overflow-x:auto;direction:ltr}
+canvas{display:block;position:sticky;left:0;height:430px;touch-action:pan-x pan-y}
 #tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:8px;padding:6px 10px;font-size:.85rem;white-space:nowrap;top:0}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th{font-size:.82rem;color:var(--muted);font-weight:500;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
@@ -159,8 +160,8 @@ td.v bdi{font-weight:700;font-size:1.05rem;margin-inline-end:10px}td.v .st{displ
   <section class="tiles" id="tiles" aria-label="ממוצעים"></section>
   <section class="card" id="chartCard">
     <h2 id="chartTitle"></h2>
-    <div class="legend" id="legend"><span><i class="am"></i>בוקר</span><span><i class="pm"></i>ערב</span><span>קו מקווקו: סף 135/85 במדידה ביתית</span></div>
-    <div id="plot"><canvas id="c" role="img" aria-label="גרף לחץ דם לאורך זמן. הנתונים מופיעים גם בטבלה."></canvas><div id="tip" hidden></div></div>
+    <div class="legend" id="legend"><span><i class="am"></i>בוקר (ב)</span><span><i class="pm"></i>ערב (ע)</span><span>קו מקווקו: סף 135/85 במדידה ביתית</span></div>
+    <div id="plot"><div id="scroll"><div id="wide"><canvas id="c" role="img" aria-label="גרף לחץ דם לאורך זמן. הנתונים מופיעים גם בטבלה."></canvas></div></div><div id="tip" hidden></div></div>
     <p class="empty" id="few" hidden>הגרף יופיע כשיהיו לפחות שתי מדידות בתקופה שנבחרה.</p>
   </section>
   <section class="card">
@@ -185,7 +186,7 @@ td.v bdi{font-weight:700;font-size:1.05rem;margin-inline-end:10px}td.v .st{displ
 (function(){
 'use strict';
 var KEY='bp-records-v1', $=function(id){return document.getElementById(id)};
-var recs=[], editing=null, manualTime=false, manualN=false, pts=[], hover=-1, toastT;
+var recs=[], editing=null, manualTime=false, manualN=false, pts=[], hover=-1, day0=null, printing=false, toastT;
 
 function valid(r){
   return r&&/^\d{4}-\d\d-\d\d$/.test(r.date)&&/^\d\d:\d\d$/.test(r.time)&&!isNaN(new Date(r.date+'T'+r.time))&&(r.hand==='R'||r.hand==='L')&&
@@ -272,53 +273,70 @@ function series(a){
   var days=[];a.forEach(function(r){if(days.indexOf(r.date)<0)days.push(r.date)});
   if(days.length>1){
     $('chartTitle').textContent='ממוצעי בוקר וערב לפי יום';
-    pts=[];days.forEach(function(d){['am','pm'].forEach(function(k){
+    pts=[];day0=new Date(days[0]+'T12:00');days.forEach(function(d){['am','pm'].forEach(function(k){
       var v=avg(of(a,k).filter(function(r){return r.date===d}));
-      if(v)pts.push({k:k,x:+new Date(d+'T'+(k==='am'?'08':'20')+':00'),l:dm(d),t:dLong(d)+', '+pname(k)+(v.n>1?' ('+v.n+' מדידות)':''),sys:v.sys,dia:v.dia});
+      if(v)pts.push({k:k,x:Math.round((new Date(d+'T12:00')-new Date(days[0]+'T12:00'))/864e5)*2+(k==='pm'?1:0),l:dm(d),t:dLong(d)+', '+pname(k)+(v.n>1?' ('+v.n+' מדידות)':''),sys:v.sys,dia:v.dia});
     })});
   }else{
     $('chartTitle').textContent='מדידות היום'+(days[0]&&days[0]!==iso(new Date())?' ב־'+dm(days[0]):'');
     if(days[0]&&days[0]!==iso(new Date()))$('chartTitle').textContent='המדידות מ־'+dm(days[0]);
-    pts=a.map(function(r,i){return{k:part(r),x:i,l:r.time,t:pname(part(r))+' '+r.time+', יד '+hand(r.hand)+', מדידה '+r.n,sys:r.sys,dia:r.dia}});
+    day0=null;pts=a.map(function(r,i){return{k:part(r),x:i,l:r.time,t:pname(part(r))+' '+r.time+', יד '+hand(r.hand)+', מדידה '+r.n,sys:r.sys,dia:r.dia}});
   }
-  var few=pts.length<2;$('few').hidden=!few;$('plot').hidden=$('legend').hidden=few;if(!pts.length)$('chartTitle').textContent='גרף';hover=-1;$('tip').hidden=true;draw();
+  var few=pts.length<2;$('few').hidden=!few;$('plot').hidden=$('legend').hidden=few;if(!pts.length)$('chartTitle').textContent='גרף';hover=-1;$('tip').hidden=true;draw();$('scroll').scrollLeft=1e6;draw();
 }
 function draw(){
   if(pts.length<2)return;
-  var c=$('c'),W=c.clientWidth,H=410,q=window.devicePixelRatio||1,g=c.getContext('2d'),cs=getComputedStyle(document.documentElement);
+  var c=$('c'),W=$('scroll').clientWidth,H=430,q=window.devicePixelRatio||1,g=c.getContext('2d'),cs=getComputedStyle(document.documentElement);
   if(!W)return;
   var v=function(n){return cs.getPropertyValue(n).trim()};
-  c.width=W*q;c.height=H*q;g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,W,H);
-  var L=36,R=16,x0=pts[0].x,x1=pts[pts.length-1].x,gap=(W-L-R-20)/(pts.length/2),rad=gap>=12?4:gap>=7?3:2;
-  pts.forEach(function(p){p.px=L+10+(p.x-x0)/(x1-x0)*(W-L-R-20)});
-  g.direction='ltr';g.textBaseline='middle';
-  // Two panels, one per pressure value; color and shape mark morning or evening
+  // Each day is two slots, morning then evening. Up to a month keeps readable slots and scrolls; longer periods fit the width
+  var L=36,R=8,slots=day0?(pts[pts.length-1].x>>1)*2+2:pts.length,fit=(W-L-R)/slots,
+    w=printing||slots>62?fit:Math.max(fit,day0?18:42),off;
+  $('wide').style.width=Math.max(W,Math.floor(L+R+w*slots))+'px';off=$('scroll').scrollLeft;
+  c.style.width=W+'px';c.width=W*q;c.height=H*q;g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,W,H);
+  var X=function(x){return L+(x+.5)*w-off},rad=w>=9?5:w>=5?3.5:2.5,base=372;
+  pts.forEach(function(p){p.px=X(p.x)});
+  g.textBaseline='middle';g.direction='ltr';
+  var inPlot=function(f){g.save();g.beginPath();g.rect(L,0,W-L,H);g.clip();f();g.restore()};
+  if(day0&&w>=9)inPlot(function(){
+    for(var i=0;i<slots;i+=2){
+      g.globalAlpha=.1;g.fillStyle=v('--pm');g.fillRect(X(i+.5),30,w,base-30);g.globalAlpha=1;
+      if(i){g.strokeStyle=v('--line');g.lineWidth=1;g.beginPath();g.moveTo(X(i-.5),30);g.lineTo(X(i-.5),base+44);g.stroke()}
+    }
+  });
   [['sys','לחץ עליון',135,30],['dia','לחץ תחתון',85,222]].forEach(function(m){
     var k=m[0],T=m[3],h=150,lo=m[2],hi=m[2];
     pts.forEach(function(p){lo=Math.min(lo,p[k]);hi=Math.max(hi,p[k])});
     lo=Math.floor((lo-3)/10)*10;hi=Math.ceil((hi+3)/10)*10;var st=hi-lo>50?20:10;if(st===20){lo=Math.floor(lo/20)*20;hi=Math.ceil(hi/20)*20}
     var Y=function(y){return T+(hi-y)/(hi-lo)*h};
+    g.fillStyle=v('--card');g.fillRect(L,T-30,W-L,30);if(T>100)g.fillRect(L,T-42,W-L,42);
     g.textAlign='right';g.font='500 14px Heebo,Assistant,sans-serif';g.fillStyle=v('--ink');g.fillText(m[1],W-2,T-17);
     g.font='12px Heebo,Assistant,sans-serif';g.lineWidth=1;
     for(var y=lo;y<=hi;y+=st){g.strokeStyle=v('--grid');g.beginPath();g.moveTo(L,Y(y));g.lineTo(W-R,Y(y));g.stroke();g.fillStyle=v('--muted');g.fillText(y,L-6,Y(y))}
     g.setLineDash([5,5]);g.strokeStyle=v('--muted');g.beginPath();g.moveTo(L,Y(m[2]));g.lineTo(W-R,Y(m[2]));g.stroke();g.setLineDash([]);
-    if(hover>=0){g.beginPath();g.moveTo(pts[hover].px,T);g.lineTo(pts[hover].px,T+h);g.stroke()}
-    ['am','pm'].forEach(function(s){
-      var a=pts.filter(function(p){return p.k===s}),col=v('--'+s);
-      g.strokeStyle=col;g.lineWidth=2;g.lineJoin='round';g.beginPath();
-      a.forEach(function(p,i){i?g.lineTo(p.px,Y(p[k])):g.moveTo(p.px,Y(p[k]))});g.stroke();
-      a.forEach(function(p){
-        var z=p===pts[hover]?6:rad,X=p.px,V=Y(p[k]);g.beginPath();
-        if(s==='am')g.arc(X,V,z,0,7);else{z*=1.3;g.moveTo(X,V-z);g.lineTo(X+z,V);g.lineTo(X,V+z);g.lineTo(X-z,V);g.closePath()}
-        g.fillStyle=col;g.fill();if(rad>2){g.strokeStyle=v('--card');g.lineWidth=1.5;g.stroke()}
+    inPlot(function(){
+      if(hover>=0){g.beginPath();g.moveTo(pts[hover].px,T);g.lineTo(pts[hover].px,T+h);g.stroke()}
+      // One continuous line; only the points carry the morning/evening color
+      g.strokeStyle=v('--muted');g.lineWidth=2;g.lineJoin='round';g.beginPath();
+      pts.forEach(function(p,i){i?g.lineTo(p.px,Y(p[k])):g.moveTo(p.px,Y(p[k]))});g.stroke();
+      pts.forEach(function(p,i){
+        var z=i===hover?rad+2:rad,x=p.px,V=Y(p[k]);g.beginPath();
+        if(p.k==='am')g.arc(x,V,z,0,7);else{z*=1.3;g.moveTo(x,V-z);g.lineTo(x+z,V);g.lineTo(x,V+z);g.lineTo(x-z,V);g.closePath()}
+        g.fillStyle=v('--'+p.k);g.fill();if(rad>3){g.strokeStyle=v('--card');g.lineWidth=1.5;g.stroke()}
       });
     });
   });
-  // x labels: the last one always, then right to left as space allows
-  g.textAlign='center';g.fillStyle=v('--muted');var next=Infinity,seen='';
-  for(var i=pts.length-1;i>=0;i--){var lx=Math.min(pts[i].px,W-18);
-    if(pts[i].l!==seen&&next-lx>46){g.fillText(pts[i].l,lx,H-14);next=lx;seen=pts[i].l}}
+  inPlot(function(){
+    g.textAlign='center';g.fillStyle=v('--muted');var i,next=Infinity;
+    if(!day0){pts.forEach(function(p){g.fillText(pname(p.k),p.px,base+14);g.fillText(p.l,p.px,base+34)});return}
+    if(w>=13)for(i=0;i<slots;i++)g.fillText(w>=36?pname(i%2?'pm':'am'):i%2?'ע':'ב',X(i),base+14);
+    for(i=slots/2-1;i>=0;i--){
+      var x=X(i*2+.5),d=new Date(day0);if(w<13)x=Math.min(x,W-20);
+      if(next-x<35)continue;d.setDate(d.getDate()+i);g.fillText(d.getDate()+'.'+(d.getMonth()+1),x,base+(w>=13?34:16));next=x;
+    }
+  });
 }
+$('scroll').addEventListener('scroll',function(){hover=-1;$('tip').hidden=true;draw()});
 function point(e){
   if(pts.length<2)return;
   var b=$('c').getBoundingClientRect(),x=e.clientX-b.left,m=0;
@@ -412,7 +430,7 @@ $('file').onchange=function(){
   }).catch(function(){toast('הקובץ אינו גיבוי תקין של הדף הזה')}).then(function(){inp.value=''});
 };
 $('print').onclick=function(){window.print()};
-window.addEventListener('beforeprint',draw);window.addEventListener('afterprint',draw);
+window.addEventListener('beforeprint',function(){printing=true;draw()});window.addEventListener('afterprint',function(){printing=false;draw()});
 window.addEventListener('resize',draw);
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);
 window.addEventListener('storage',function(e){if(e.key===KEY){if(editing)endEdit();load();suggest();render()}});
