@@ -57,7 +57,8 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 #result:empty{display:none}
 #result p{margin:4px 0 0}
 .filters{display:flex;flex-wrap:wrap;gap:10px}
-.filters .seg span{min-height:44px;font-size:.92rem}
+.filters .seg span{min-height:44px;font-size:.92rem;padding:0 8px}
+.range{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:420px}.range>*{min-width:0}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
 .tile b{display:block;font-size:clamp(1.15rem,5.2vw,1.75rem);line-height:1.25;direction:ltr;text-align:right}
@@ -140,18 +141,24 @@ td.v bdi{font-weight:700;font-size:1.05rem;margin-inline-end:10px}td.v .st{displ
       <label><input type="radio" name="per" value="30" checked><span>30 ימים</span></label>
       <label><input type="radio" name="per" value="90"><span>90 ימים</span></label>
       <label><input type="radio" name="per" value="0"><span>הכול</span></label>
+      <label><input type="radio" name="per" value="c"><span>טווח</span></label>
     </div></fieldset>
     <fieldset><legend hidden>יד להצגה</legend><div class="seg">
       <label><input type="radio" name="fh" value="" checked><span>שתי הידיים</span></label>
       <label><input type="radio" name="fh" value="R"><span>ימין</span></label>
       <label><input type="radio" name="fh" value="L"><span>שמאל</span></label>
     </div></fieldset>
+    <div class="range" id="range" hidden>
+      <div><label for="from">מתאריך</label><input type="date" id="from"></div>
+      <div><label for="to">עד תאריך</label><input type="date" id="to"></div>
+    </div>
   </div>
   <section class="tiles" id="tiles" aria-label="ממוצעים"></section>
   <section class="card" id="chartCard">
     <h2 id="chartTitle"></h2>
-    <div class="legend"><span><i style="background:var(--sys)"></i>עליון</span><span><i style="background:var(--dia)"></i>תחתון</span><span>קו מקווקו: סף 135/85 במדידה ביתית</span></div>
+    <div class="legend" id="legend"><span><i style="background:var(--sys)"></i>עליון</span><span><i style="background:var(--dia)"></i>תחתון</span><span>קו מקווקו: סף 135/85 במדידה ביתית</span></div>
     <div id="plot"><canvas id="c" role="img" aria-label="גרף לחץ דם לאורך זמן. הנתונים מופיעים גם בטבלה."></canvas><div id="tip" hidden></div></div>
+    <p class="empty" id="few" hidden>הגרף יופיע כשיהיו לפחות שתי מדידות בתקופה שנבחרה.</p>
   </section>
   <section class="card">
     <div class="head"><h2>המדידות</h2><div class="tools">
@@ -217,9 +224,10 @@ function suggest(){
 function setNow(){var d=new Date();$('date').value=iso(d);$('time').value=p2(d.getHours())+':'+p2(d.getMinutes())}
 
 function shown(){
-  var per=+pick('per'),h=pick('fh'),from='';
-  if(per){var d=new Date();d.setDate(d.getDate()-per+1);from=iso(d)}
-  return recs.filter(function(r){return r.date>=from&&(!h||r.hand===h)});
+  var per=pick('per'),h=pick('fh'),from='',to='9999';
+  if(per==='c'){from=$('from').value;to=$('to').value||to;if(from>to){var x=from;from=to;to=x}}
+  else if(+per){var d=new Date();d.setDate(d.getDate()-per+1);from=iso(d)}
+  return recs.filter(function(r){return r.date>=from&&r.date<=to&&(!h||r.hand===h)});
 }
 function render(){
   var a=shown(),html='';
@@ -256,7 +264,7 @@ function series(a){
     if(days[0]&&days[0]!==iso(new Date()))$('chartTitle').textContent='המדידות מ־'+dm(days[0]);
     pts=a.map(function(r,i){return{x:i,l:r.time,t:r.time+', יד '+hand(r.hand)+', מדידה '+r.n,sys:r.sys,dia:r.dia}});
   }
-  $('chartCard').hidden=pts.length<2;hover=-1;$('tip').hidden=true;draw();
+  var few=pts.length<2;$('few').hidden=!few;$('plot').hidden=$('legend').hidden=few;if(!pts.length)$('chartTitle').textContent='גרף';hover=-1;$('tip').hidden=true;draw();
 }
 function draw(){
   if(pts.length<2)return;
@@ -347,7 +355,12 @@ $('n').addEventListener('input',function(){manualN=true});
 function bump(d){manualN=true;$('n').value=Math.max(1,Math.min(20,(+$('n').value||1)+d))}
 $('up').onclick=function(){bump(1)};$('down').onclick=function(){bump(-1)};
 document.querySelectorAll('input[name=hand]').forEach(function(i){i.onchange=function(){manualN=false;suggest()}});
-document.querySelectorAll('input[name=per],input[name=fh]').forEach(function(i){i.onchange=render});
+document.querySelectorAll('input[name=per],input[name=fh]').forEach(function(i){i.onchange=function(){
+  var c=pick('per')==='c';$('range').hidden=!c;
+  if(c&&!$('from').value&&!$('to').value){$('from').value=recs.length?recs[0].date:iso(new Date());$('to').value=iso(new Date())}
+  render();
+}});
+$('from').onchange=$('to').onchange=render;
 
 function save(name,text,type){
   var a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type:type}));a.href=u;a.download=name;
